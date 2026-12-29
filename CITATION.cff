@@ -10,6 +10,7 @@ authors:
     orcid: "https://orcid.org/0009-0007-7953-1531"
 version: 1.0.0
 date-released: 2026-12-28
+doi: 10.5281/zenodo.25740876
 repository-code: "https://github.com/johnzfitch/hyperbolic-atlas-mapping"
 license:
   - CC-BY-4.0
@@ -23,6 +24,7 @@ keywords:
   - "functional equation"
 preferred-citation:
   type: article
+  doi: 10.5281/zenodo.25740876
   title: "A Mapping Calculus for the Hyperbolic Atlas: Morphisms, four negatives, and the never-ending infinity (Shadow Series companion note)"
   authors:
     - family-names: Fitch
