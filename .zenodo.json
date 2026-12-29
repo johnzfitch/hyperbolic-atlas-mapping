@@ -1,0 +1,33 @@
+{
+  "title": "A Mapping Calculus for the Hyperbolic Atlas: Morphisms, four negatives, and the never-ending infinity (Shadow Series companion note)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>The hyperbolic plane is a slice of hyperbolic 3-space, which is a slice of hyperbolic 4-space, and so on without end. This note is about the maps between the hyperbolic spaces. It continues two drafts of a <em>Table of Hyperbolic Houses</em>. They list the spaces with their boundary, their spin and the number ρ, which is (n−1)/2 for <strong>H</strong><sup>n</sup><sub>ℝ</sub>, and they say which space to use for which task. We add the morphisms, the rules for composing them, the restriction of functions in the opposite direction, and what “infinity” means in the framework of the Shadow Series, which is a boundary value problem.</p><p>Seven families of morphisms link the spaces. With the totally geodesic embeddings as morphisms, the spaces form a category ℋ. It has no terminal object, and the system <strong>H</strong><sup>2</sup><sub>ℝ</sub> → <strong>H</strong><sup>3</sup><sub>ℝ</sub> → ⋯ has no colimit in it. In the framework’s boundary value problem we let this absence take the place of the outer boundary condition. The colimit exists in Ind(ℋ), a larger category in which such a system is itself an object.</p><p>We separate four meanings of “negative hyperbolic space”. The Cartan dual changes the sign of the curvature. The functional equation reflects the spectral parameter, s ↔ 2ρ−s. The signature or Wick flip makes a spacelike direction timelike. Deligne’s categorical interpolation makes the dimension negative. The Cartan dual and the Wick flip are the edges of a commutative square, the Cartan edge taken twice is the reflection, and the Deligne interpolation lies outside the square.</p><p>The Shadow Series weight k<sub>P</sub> = 3/2, which is a choice of that series, is the fixed point of the reflection on <strong>H</strong><sup>4</sup><sub>ℝ</sub>. We compare the reflection with the weight involution k ↦ 2−k of the shadow operator, which sends 3/2 to ½. The transporter architecture of the second draft adds up the outputs of several channels. We read it as a colimit of the channel spaces, taken in vector spaces and not in ℋ. The “lowest-rank sufficient representation” is then the image of the fused map, characterized by a universal property.</p><p>This record has the paper (PDF and LaTeX source) with its code and stored outputs. Lean 4 proofs of results of the paper are in the repository <a href=\"https://github.com/johnzfitch/lean-proofs\">lean-proofs</a>. The paper is licensed CC BY 4.0; the code is MIT-licensed, as stated in the LICENSE file.</p>",
+  "creators": [
+    {
+      "name": "Fitch, John Zachary",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0007-7953-1531"
+    }
+  ],
+  "version": "v1.0.0",
+  "publication_date": "2026-12-28",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "hyperbolic space",
+    "category theory",
+    "totally geodesic embedding",
+    "Cartan duality",
+    "Wick rotation",
+    "functional equation"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/johnzfitch/lean-proofs",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

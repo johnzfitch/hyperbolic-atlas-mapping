@@ -1,0 +1,93 @@
+== 1. M1, M3, M5 as matrices on C^{n+1} ==
+PASS  n=2: N1 iota = iota N1; N3 iota = iota != iota N3; N3 (swap iota) = (swap iota) N3; N1 N3 = N3 N1; N1^2 N3 = N3 N1^2; swap in O(n+1,1), fixes the base point
+PASS  n=3: N1 iota = iota N1; N3 iota = iota != iota N3; N3 (swap iota) = (swap iota) N3; N1 N3 = N3 N1; N1^2 N3 = N3 N1^2; swap in O(n+1,1), fixes the base point
+PASS  n=4: N1 iota = iota N1; N3 iota = iota != iota N3; N3 (swap iota) = (swap iota) N3; N1 N3 = N3 N1; N1^2 N3 = N3 N1^2; swap in O(n+1,1), fixes the base point
+PASS  n=5: N1 iota = iota N1; N3 iota = iota != iota N3; N3 (swap iota) = (swap iota) N3; N1 N3 = N3 N1; N1^2 N3 = N3 N1^2; swap in O(n+1,1), fixes the base point
+PASS  n=6: N1 iota = iota N1; N3 iota = iota != iota N3; N3 (swap iota) = (swap iota) N3; N1 N3 = N3 N1; N1^2 N3 = N3 N1^2; swap in O(n+1,1), fixes the base point
+PASS  n=7: N1 iota = iota N1; N3 iota = iota != iota N3; N3 (swap iota) = (swap iota) N3; N1 N3 = N3 N1; N1^2 N3 = N3 N1^2; swap in O(n+1,1), fixes the base point
+
+== 2. Signatures and weights at the four vertices ==
+PASS  n=2: signatures {'H': (2, 1), 'S': (0, 3), 'AdS': (1, 2), 'dS': (1, 2)}, weights H:1/2, S:-3/2, AdS:-1/2, dS:-1/2
+PASS  n=3: signatures {'H': (3, 1), 'S': (0, 4), 'AdS': (2, 2), 'dS': (1, 3)}, weights H:1, S:-2, AdS:0, dS:-1
+PASS  n=4: signatures {'H': (4, 1), 'S': (0, 5), 'AdS': (3, 2), 'dS': (1, 4)}, weights H:3/2, S:-5/2, AdS:1/2, dS:-3/2
+PASS  n=5: signatures {'H': (5, 1), 'S': (0, 6), 'AdS': (4, 2), 'dS': (1, 5)}, weights H:2, S:-3, AdS:1, dS:-2
+PASS  n=6: signatures {'H': (6, 1), 'S': (0, 7), 'AdS': (5, 2), 'dS': (1, 6)}, weights H:5/2, S:-7/2, AdS:3/2, dS:-5/2
+PASS  n=7: signatures {'H': (7, 1), 'S': (0, 8), 'AdS': (6, 2), 'dS': (1, 7)}, weights H:3, S:-4, AdS:2, dS:-3
+
+== 3. rho, reflections and weights along M1 and M2 ==
+PASS  rho: (n-1)/2, n, 2n+1 for R, C, H and 11 for the octonionic plane
+PASS  M1-M4: R_{n+1} R_n is s -> s + d on the ladder over F (d = 1, 2, 4)
+PASS  M2-M4: R_C R_R is s -> s + n + 1, R_H R_C is s -> s + 2n + 2, and s -> s + 12 for H, O at n = 2
+PASS  opening example: on H^3, s = 1/2: reflect then restrict gives 3/2, restrict then reflect gives 1/2
+PASS  M1-M7: M1 raises the weight by d/2, the same step as rho
+PASS  M7: the weight is rho_n on the real ladder, rho - 1 on the complex, rho - 3 on the quaternionic one
+PASS  M2-M7: each step of M2 doubles the weight: (n-1)/2, n-1, 2(n-1)
+PASS  M3-M7: N1 turns the signature (dn, d) into (0, dn + d), the weight d(n-1)/2 into -d(n+1)/2
+PASS  M5-M7: (p,q) -> (p-1,q+1) lowers the weight by 1; (4,1) -> 3/2, (3,2) -> 1/2
+PASS  M6-M7: the weights at the two ends of a Hopf map agree: (2d,d) and (d+1,1) both give d/2
+      2 rho at the two ends of the Hopf maps, d = 1, 2, 4, 8: [('1', '1'), ('4', '2'), ('10', '4'), ('22', '8')]
+PASS  M4-M6: 2 rho is 1, 4, 10, 22 on H^2_F and d = 1, 2, 4, 8 on H^{d+1}_R
+PASS  M4-M6: the two reflections differ by the translation by 2 rho - d = 2(d-1) = 0, 2, 6, 14
+PASS  M1-M6: dim of the boundary of H^3_F is 2, 5, 11, never 1, 3, 7 or 15
+
+== 4. Plane waves: -Laplace b(x,xi)^(-s) = s(n-1-s) b(x,xi)^(-s) on {b = -1} ==
+PASS  n=2, H^n  (Q), signature (2, 1): -Laplace f = s(n-1-s) f at 2 rational points
+PASS  n=2, S^n  (Q after N1), signature (0, 3): -Laplace f = s(n-1-s) f at 2 rational points
+PASS  n=2, AdS_n (Q after N3), signature (1, 2): -Laplace f = s(n-1-s) f at 2 rational points
+PASS  n=2, dS_n (Q after N1 N3), signature (1, 2): -Laplace f = s(n-1-s) f at 2 rational points
+PASS  n=3, H^n  (Q), signature (3, 1): -Laplace f = s(n-1-s) f at 2 rational points
+PASS  n=3, S^n  (Q after N1), signature (0, 4): -Laplace f = s(n-1-s) f at 2 rational points
+PASS  n=3, AdS_n (Q after N3), signature (2, 2): -Laplace f = s(n-1-s) f at 2 rational points
+PASS  n=3, dS_n (Q after N1 N3), signature (1, 3): -Laplace f = s(n-1-s) f at 2 rational points
+PASS  n=4, H^n  (Q), signature (4, 1): -Laplace f = s(n-1-s) f at 2 rational points
+PASS  n=4, S^n  (Q after N1), signature (0, 5): -Laplace f = s(n-1-s) f at 2 rational points
+PASS  n=4, AdS_n (Q after N3), signature (3, 2): -Laplace f = s(n-1-s) f at 2 rational points
+PASS  n=4, dS_n (Q after N1 N3), signature (1, 4): -Laplace f = s(n-1-s) f at 2 rational points
+PASS  n=2: upper half-space point (v, y) is on the hyperboloid, and x_0 - x_n = 1/y
+PASS  n=3: upper half-space point (v, y) is on the hyperboloid, and x_0 - x_n = 1/y
+PASS  n=4: upper half-space point (v, y) is on the hyperboloid, and x_0 - x_n = 1/y
+PASS  n=5: upper half-space point (v, y) is on the hyperboloid, and x_0 - x_n = 1/y
+
+== 5. Hopf maps (M6) with M2, M3, M5 ==
+PASS  d=1: |xy|^2 = |x|^2 |y|^2 (identity of polynomials)
+PASS  d=2: |xy|^2 = |x|^2 |y|^2 (identity of polynomials)
+PASS  d=4: |xy|^2 = |x|^2 |y|^2 (identity of polynomials)
+PASS  d=8: |xy|^2 = |x|^2 |y|^2 (identity of polynomials)
+PASS  d=1: |h(a,b)|^2 = (|a|^2+|b|^2)^2, so h maps S^(2d-1) to S^d
+PASS  d=1: h(ia, ib) = -h(a,b), and the equation of the boundary becomes -|a|^2-|b|^2 = 1 (M3)
+PASS  d=1: h(a, ib) = (t, i w) with (t, w) = (|a|^2+|b|^2, 2 a conj(b)) real, and t^2 - |w|^2 = (|a|^2-|b|^2)^2 (M5)
+PASS  d=2: |h(a,b)|^2 = (|a|^2+|b|^2)^2, so h maps S^(2d-1) to S^d
+PASS  d=2: h(ia, ib) = -h(a,b), and the equation of the boundary becomes -|a|^2-|b|^2 = 1 (M3)
+PASS  d=2: h(a, ib) = (t, i w) with (t, w) = (|a|^2+|b|^2, 2 a conj(b)) real, and t^2 - |w|^2 = (|a|^2-|b|^2)^2 (M5)
+PASS  d=4: |h(a,b)|^2 = (|a|^2+|b|^2)^2, so h maps S^(2d-1) to S^d
+PASS  d=4: h(ia, ib) = -h(a,b), and the equation of the boundary becomes -|a|^2-|b|^2 = 1 (M3)
+PASS  d=4: h(a, ib) = (t, i w) with (t, w) = (|a|^2+|b|^2, 2 a conj(b)) real, and t^2 - |w|^2 = (|a|^2-|b|^2)^2 (M5)
+PASS  d=8: |h(a,b)|^2 = (|a|^2+|b|^2)^2, so h maps S^(2d-1) to S^d
+PASS  d=8: h(ia, ib) = -h(a,b), and the equation of the boundary becomes -|a|^2-|b|^2 = 1 (M3)
+PASS  d=8: h(a, ib) = (t, i w) with (t, w) = (|a|^2+|b|^2, 2 a conj(b)) real, and t^2 - |w|^2 = (|a|^2-|b|^2)^2 (M5)
+PASS  d=1: h(a, m a) = |a|^2 (1 - |m|^2, 2 conj(m)): the fibres are the lines b = m a
+PASS  d=2: h(a, m a) = |a|^2 (1 - |m|^2, 2 conj(m)): the fibres are the lines b = m a
+PASS  d=4: h(a, m a) = |a|^2 (1 - |m|^2, 2 conj(m)): the fibres are the lines b = m a
+PASS  d=8: h(a, m a) = |a|^2 (1 - |m|^2, 2 conj(m)): the fibres are the lines b = m a
+PASS  d=2: h(aq, bq) = |q|^2 h(a,b): the fibres are the orbits of the unit scalars (M4-M6)
+PASS  d=4: h(aq, bq) = |q|^2 h(a,b): the fibres are the orbits of the unit scalars (M4-M6)
+PASS  d=1 in d'=2: h_F' restricted to F^2 is h_F followed by R+F in R+F'
+PASS  d=2 in d'=4: h_F' restricted to F^2 is h_F followed by R+F in R+F'
+PASS  d=4 in d'=8: h_F' restricted to F^2 is h_F followed by R+F in R+F'
+PASS  d=1 in d'=8: h_F' restricted to F^2 is h_F followed by R+F in R+F'
+PASS  O is not associative: (e1 e2) e4 = -e1 (e2 e4)
+PASS  O: h(aq, bq) != |q|^2 h(a,b) for a sample (a, b, q) with integer coordinates
+
+== 6. Unit scalars in K, and the points x and -x ==
+PASS  C: (A, lambda) = (alpha 1, alpha^-2), alpha^3 = e^{i theta}, lies in S(U(2) x U(1)) and acts on the boundary by v -> e^{i theta} v
+PASS  n=2: S^n and AdS_n have a point with x_0 = 0
+PASS  n=3: S^n and AdS_n have a point with x_0 = 0
+PASS  n=4: S^n and AdS_n have a point with x_0 = 0
+PASS  n=5: S^n and AdS_n have a point with x_0 = 0
+PASS  C in H: the part of c q outside C has norm^2 |c|^2 (q_2^2 + q_3^2), so c q in C forces q in C
+
+== 7. Restriction from H^n_C to H^n_R keeps s (n = 2, 3) ==
+PASS  n=2: y^sigma = e^(-s b), s = 2 sigma, has the eigenvalue s(2n - s) on H^n_C and s(n - 1 - s) on its real points: the same s, and rho = n and (n-1)/2
+PASS  n=3: y^sigma = e^(-s b), s = 2 sigma, has the eigenvalue s(2n - s) on H^n_C and s(n - 1 - s) on its real points: the same s, and rho = n and (n-1)/2
+
+77 of 77 checks passed

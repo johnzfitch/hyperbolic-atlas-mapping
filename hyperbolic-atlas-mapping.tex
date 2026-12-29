@@ -1,0 +1,1219 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\OO}{\mathbb{O}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\Hyp}{\bH}
+\newcommand{\Mp}{\mathrm{Mp}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\PSU}{\mathrm{PSU}}
+\newcommand{\Or}{\mathrm{O}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\Iso}{\mathrm{Iso}}
+\newcommand{\Cat}{\mathcal{C}}
+\newcommand{\HypCat}{\mathcal{H}}
+\newcommand{\Ind}{\mathrm{Ind}}
+\newcommand{\Pro}{\mathrm{Pro}}
+\newcommand{\bnd}{\partial}
+\renewcommand{\d}{\mathrm{d}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\colim}{colim}
+\DeclareMathOperator{\Rep}{Rep}
+
+% One counter for every numbered statement, so that no two printed labels carry
+% the same number and the numbering other papers cite is kept.
+\makeatletter
+\let\c@remark\c@tcb@cnt@theorem
+\let\c@definition\c@tcb@cnt@theorem
+\makeatother
+
+\hypersetup{
+  pdftitle={A Mapping Calculus for the Hyperbolic Atlas: Morphisms, four negatives, and the never-ending infinity (Shadow Series companion note)},
+  pdfauthor={John Zachary Fitch}}
+
+\begin{document}
+
+\begin{center}
+\estitle{A Mapping Calculus for the Hyperbolic Atlas}\\[4pt]
+\essubtitle{Morphisms, four negatives, and the never-ending infinity (Shadow Series companion note)}\\[10pt]
+{\eshead\normalsize John Zachary Fitch}\\[3pt]
+{\footnotesize Independent Researcher \,\textperiodcentered\, \texttt{zack@internetuniverse.org} \,\textperiodcentered\, ORCID \href{https://orcid.org/0009-0007-7953-1531}{0009-0007-7953-1531}}\\[3pt]
+{\footnotesize \itshape prepared with Claude\footnote{The questions about the negatives, the infinity and the chart were put to Claude in the prompt for this note.}}\\[1pt]
+{\eshead\footnotesize May 2026, revised December 2026}
+\end{center}
+
+\esrule
+\begin{abstract}
+\noindent
+The hyperbolic plane is a slice of hyperbolic $3$-space, which is a slice of hyperbolic $4$-space, and so on
+without end. This note is about the maps between the hyperbolic spaces. It continues two drafts of a
+\emph{Table of Hyperbolic Houses}. They list the spaces with their boundary, their spin and the number $\rho$,
+which is $(n-1)/2$ for $\Hyp^n_{\R}$, and they say which space to use for which task. We add the
+morphisms, the rules for composing them, the restriction of functions in the opposite direction, and what
+``infinity'' means in the framework of the Shadow Series, which is a boundary value problem.
+
+Seven families of morphisms link the spaces. With the totally geodesic embeddings as morphisms, the spaces
+form a category $\HypCat$. It has no terminal object, and the system $\Hyp^2_{\R}\to\Hyp^3_{\R}\to\cdots$ has
+no colimit in it. In the framework's boundary value problem we let this absence take the place of the outer
+boundary condition. The colimit exists in $\Ind(\HypCat)$, a larger category in which such a system is itself an object.
+
+We separate four meanings of ``negative hyperbolic space''. The Cartan dual changes the sign of the curvature.
+The functional equation reflects the spectral parameter, $s\leftrightarrow2\rho-s$. The signature or Wick flip
+makes a spacelike direction timelike. Deligne's categorical interpolation makes the dimension negative. The
+Cartan dual and the Wick flip are the edges of a commutative square, the Cartan edge taken twice is the
+reflection, and the Deligne interpolation lies outside the square.
+
+The Shadow Series weight $k_P=3/2$, which is a choice of that series, is the fixed point of the reflection
+on $\Hyp^4_{\R}$. We compare
+the reflection with the weight involution $k\mapsto 2-k$ of the shadow operator, which sends $\tfrac32$ to
+$\tfrac12$. The transporter architecture of the second draft adds up the outputs of several channels. We read
+it as a colimit of the channel spaces, taken in vector spaces and not in $\HypCat$. The ``lowest-rank
+sufficient representation'' is then the image of the fused map, characterized by a universal property.
+\end{abstract}
+
+\tableofcontents
+
+\esrule
+
+\section{What this note does}
+
+Draw the hyperbolic plane $\Hyp^2_{\R}$ as an open disc, with straight chords as its lines (the Klein model).
+Hyperbolic $3$-space is then an open ball, and the plane is its equatorial disc. This ball is the equatorial
+slice of a $4$-dimensional ball, which is $\Hyp^4_{\R}$, and so on forever.
+
+In $\Hyp^n_{\R}$ the volume of a large ball of radius $r$ is of order $e^{2\rho r}$, with
+$\rho=\tfrac{n-1}{2}$. So $\rho$ is $\tfrac12$ for the plane, $1$ for $\Hyp^3_{\R}$ and $\tfrac32$ for
+$\Hyp^4_{\R}$. The value $\tfrac32$ is also the weight $k_P$ of the Shadow Series, the papers to which this
+note is a companion. We call their program the \emph{framework}. It works with automorphic forms of weight
+$\tfrac32$ on the metaplectic group $\Mp_2$, the double cover of $\SL_2(\R)$, and it is set up as a boundary
+value problem (BVP).
+
+Two drafts, both supplied by ChatGPT, come before this note:
+\begin{itemize}[leftmargin=*]
+\item Draft 1 (\emph{Table of Hyperbolic Houses}) is a catalog of \emph{objects}. For each rank-one symmetric
+space $G/K$ it lists the bulk, boundary, horosphere, $\rho$, Poisson kernel, Whittaker mode, scattering, spin,
+arithmetic quotients and special boundary.
+\item Draft 2 (\emph{Transformer$^2$ as transporter}) is a \emph{routing} table. For each task it chooses the
+smallest space whose symmetry, boundary, kernel, observable and faithful representation match the task, and it
+combines the channels by low-rank fusion.
+\end{itemize}
+
+\noindent This note adds four things:
+
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=*]
+\item \textbf{The morphisms.} What are the maps \emph{between} the spaces? When can a signal in $\Hyp^4_{\R}$
+be pushed to $\Hyp^2_{\R}$? When can it be pulled back? Is the route unique? Does it compose? Without maps,
+no channel is connected to any other.
+\item \textbf{The negatives.} One question behind this note was what ``hyperbolic spaces including some in the
+negatives'' can mean. In mathematics this has at least four distinct meanings. We give four. Two
+of them are the edges of a commutative square, one is a loop at a vertex, and one lies outside the square.
+\item \textbf{The never-ending infinity.} Another question was how an infinity ``that never ends'' can fit the
+framework's boundary value problem. There is no last space, since every $\Hyp^n_{\R}$ lies in the next one. We
+use an \emph{ind-object}: the directed system $\Hyp^2_{\R}\to\Hyp^3_{\R}\to\cdots$ itself, taken as one object.
+The category $\HypCat$ has no terminal object, that is, no object to which every object has exactly one
+morphism. In Definition~\ref{thm:bvp} this absence takes the place of the outer boundary condition.
+\item \textbf{The transporter as a universal property.} The router of Draft 2 is heuristic. We describe its
+output by the colimit of the channel spaces, and we state the rule ``lowest-rank sufficient representation'' as
+a universal property.
+\end{enumerate}
+
+\esrule
+
+\section{The category $\HypCat$}
+
+\subsection{Objects}
+
+The hyperbolic plane is a quotient $G/K$, where $G=\SO^+(2,1)$ is its group of motions and $K=\SO(2)$ consists
+of the rotations about one point. An object of $\HypCat$ is a space of this kind with its data, a tuple
+\[
+X = \bigl(G,K,\theta,(p,q),\F,\rho,\Spin\text{-type}\bigr)
+\]
+where:
+\begin{itemize}[leftmargin=*]
+\item $G$ is a real reductive Lie group, $\theta$ an involution of $G$, and $K$ its fixed subgroup (up to
+components). The symmetric space is $X=G/K$. For the Riemannian objects of noncompact type, $\theta$ is a
+Cartan involution and $K$ is maximal compact. For de Sitter space $dS_n$ and anti-de Sitter space $AdS_n$, $K$
+is noncompact.
+\item $(p,q)$ is the signature of the invariant form (so $G\subset \Or(p,q)$ or a covering thereof in the
+relevant cases).
+\item $\F\in\{\R,\C,\HH,\OO\}$ is the field over which the geometry is modeled.
+\item $\rho=\rho(\mathfrak{a},\mathfrak{n})=\tfrac12\sum_{\alpha\in\Sigma^+}m_\alpha\,\alpha$ is the half-sum
+of the positive restricted roots (the Plancherel parameter). In rank one $\mathfrak{a}$ is a line, the
+direction of a geodesic, and $\rho$ is given by one number, its value on a unit vector. We write $\rho$ for
+this number too.
+\item The \emph{Spin-type} records the relevant spinor double cover and Clifford structure on $K$.
+\end{itemize}
+
+Table~\ref{tab:objects} lists the principal objects.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l|l|c|c|l|c}
+\hline
+Object & $G/K$ & $\dim_{\R}$ & $\partial X$ & Boundary type & $\rho$\\
+\hline
+$\Hyp^n_{\R}$ & $\SO^+(n,1)/\SO(n)$ & $n$ & $S^{n-1}$ & conformal & $\tfrac{n-1}{2}$\\
+$\Hyp^n_{\C}$ & $\SU(n,1)/\mathrm{S}(\U(n)\U(1))$ & $2n$ & $S^{2n-1}$ & CR / Heisenberg $H_{n-1}$ & $n$\\
+$\Hyp^n_{\HH}$ & $\Sp(n,1)/(\Sp(n)\Sp(1))$ & $4n$ & $S^{4n-1}$ & quaternionic Heisenberg & $2n+1$\\
+$\Hyp^2_{\OO}$ & $F_{4(-20)}/\Spin(9)$ & $16$ & $S^{15}$ & octonionic Heisenberg & $11$\\
+$S^n_{\R}$ & $\SO(n+1)/\SO(n)$ & $n$ & --- & Cartan dual of $\Hyp^n_{\R}$ & $-\tfrac{n-1}{2}$ (formal)\\
+$dS_n$ & $\SO^+(n,1)/\SO^+(n-1,1)$ & $n$ & $S^{n-1}\sqcup S^{n-1}$ & past/future & ---\\
+$AdS_n$ & $\SO^+(n-1,2)/\SO^+(n-1,1)$ & $n$ & $S^1\times S^{n-2}$ & timelike infinity & ---\\
+$H_n$ & Heisenberg group, $\dim 2n+1$ & $2n+1$ & --- & nilpotent horosphere & ---\\
+$\Hyp^\infty_{\R}$ & $\Or(\infty,1)/(\Or(\infty)\Or(1))$ & $\infty$ & $S^\infty$ (contractible) & inductive limit & ---\\
+\hline
+\end{tabular}
+\caption{The principal objects of $\HypCat$, and two spaces that are not objects of it. One is the Heisenberg
+group $H_n$, which is not reductive. The other is the ind-object $\Hyp^\infty_{\R}$
+(Prop.~\ref{prop:no-colim}). The number $\rho$ is given only for the rank-one Riemannian objects, where it has
+a definite value. For $S^n_{\R}$ the value is marked ``formal'': it is continued analytically from
+$\Hyp^n_{\R}$, under the Cartan duality of \S\ref{sec:negatives}.}
+\label{tab:objects}
+\end{table}
+
+\subsection{Morphisms}
+
+The smallest example is the inclusion of the disc in the ball, $\Hyp^2_{\R}\to\Hyp^3_{\R}$. It is a totally
+geodesic isometric embedding, and it comes from a homomorphism $\SO^+(2,1)\to\SO^+(3,1)$ that maps $\SO(2)$
+into $\SO(3)$.
+
+In general a morphism $f:X\to Y$ is of one of four types. Type (a) is like this example: a smooth equivariant
+map of pairs $(G_X,K_X)\to (G_Y,K_Y)$ whose induced map $X\to Y$ is a totally geodesic isometric embedding.
+Type (b) realizes a Cartan or signature involution. Type (c) is a fibration of the form-preserving boundary.
+Type (d) extends to an intertwiner of the corresponding principal-series representations (\S\ref{sec:M4}), a
+linear map that commutes with the group actions. We use the seven families M1 to M7 of
+\S\ref{sec:morphisms}.
+
+The morphisms of the category $\HypCat$ are those of type (a), among them the families M1 and M2. The other
+types need not come from a homomorphism $G_X\to G_Y$: if $n\ge3$, every homomorphism from the simple
+noncompact algebra $\mathfrak{so}(n,1)$ to the compact algebra $\mathfrak{so}(n+1)$ (M3) or to the
+three-dimensional algebra $\mathfrak{sl}_2(\R)$ (M7) is zero.
+
+We also need three terms from category theory. Take the system $\Hyp^2_{\R}\to\Hyp^3_{\R}\to\cdots$. A
+\emph{cocone} over it is an object $Y$ with a morphism $\Hyp^n_{\R}\to Y$ for every $n$, such that
+$\Hyp^n_{\R}\to\Hyp^{n+1}_{\R}\to Y$ is the same as $\Hyp^n_{\R}\to Y$. A \emph{colimit} is a cocone through
+which every other cocone factors in exactly one way. For an increasing sequence of sets the colimit is the
+union. The \emph{ind-completion} $\Ind(\HypCat)$ is a larger category in which every directed system of
+$\HypCat$ is an object, and this object is the colimit of the system.
+
+\begin{remark}\label{rem:no-terminal}
+The category $\HypCat$ has \emph{no terminal object}. The real spaces form a directed system
+$\{\Hyp^n_{\R}\}_{n\ge 2}$ under the vertical morphisms (\S\ref{sec:M1}), but its colimit lives only in
+$\Ind(\HypCat)$. In \S\ref{sec:infinity} this non-existence takes the place of the framework's outer boundary
+condition.
+\end{remark}
+
+\esrule
+
+\section{The seven morphism families}\label{sec:morphisms}
+
+M1 raises the dimension $n$, M2 extends the field, M3 changes the sign of the curvature, M4 reflects the
+spectral parameter, and M5 changes the signature. M6 maps boundaries to boundaries, and M7 links the spaces to
+$\Mp_2$. In the extension M8 the dimension can be negative.
+
+\subsection{M1. Vertical: the dimensional ladder}\label{sec:M1}
+
+For each $n\ge 2$ and each $\F\in\{\R,\C,\HH\}$, there is a canonical embedding
+\[
+\boxed{\quad \iota_n^{\F}:\ \Hyp^n_{\F}\ \hookrightarrow\ \Hyp^{n+1}_{\F} \quad}
+\]
+which adds one $\F$-coordinate and sets it to $0$. Its image is the fixed locus of the reflection $\sigma$ of
+$\Hyp^{n+1}_{\F}$ that negates this coordinate, so it is totally geodesic. Its codimension is
+$\dim_{\R}\F\in\{1,2,4\}$, and this is the step size of the ladder:
+\[
+\begin{aligned}
+\Hyp^2_{\R}\hookrightarrow \Hyp^3_{\R}\hookrightarrow \Hyp^4_{\R}\hookrightarrow\cdots &\qquad(\text{step }1)\\
+\Hyp^2_{\C}\hookrightarrow \Hyp^3_{\C}\hookrightarrow \Hyp^4_{\C}\hookrightarrow\cdots &\qquad(\text{step }2)\\
+\Hyp^2_{\HH}\hookrightarrow \Hyp^3_{\HH}\hookrightarrow \Hyp^4_{\HH}\hookrightarrow\cdots &\qquad(\text{step }4).
+\end{aligned}
+\]
+The octonionic ladder \emph{does not exist beyond $n=2$}. By Cartan's classification \cite{Cartan},
+$\Hyp^2_{\OO}$ is the unique rank-one symmetric space of octonionic type. In terms of algebra, $\Hyp^n_{\OO}$ would need the
+hermitian matrices $H_{n+1}(\OO)$ to form a Jordan algebra, and they do so only for $n+1\le 3$, by a
+theorem of Jordan, von Neumann and Wigner \cite{JvNW}.
+
+\textbf{Effect on $\rho$:} each step adds half the real dimension of the field. So
+$\rho_{\F}(n+1)-\rho_{\F}(n)$ equals $\tfrac12$ (real), $1$ (complex), $2$ (quaternionic). If you walk up the
+real ladder, you visit every half-integer $\rho$-value: $\tfrac12,1,\tfrac32,2,\dots$. The Shadow Series
+weight $k_P=3/2$ is the third rung.
+
+\subsection{M2. Horizontal: the field-extension ladder}
+
+The points of complex hyperbolic space with real coordinates form a copy of real hyperbolic space. In the same
+way $\Hyp^n_{\C}$ lies in $\Hyp^n_{\HH}$. For each $n\ge 2$ there is a chain, whose last term exists only for
+$n=2$,
+\[
+\boxed{\quad \Hyp^n_{\R}\ \hookrightarrow\ \Hyp^n_{\C}\ \hookrightarrow\ \Hyp^n_{\HH}\ \hookrightarrow\ \Hyp^n_{\OO} \quad}
+\]
+In each step the smaller space is the fixed locus of an involutive automorphism $\sigma:\F'\to\F'$ applied to
+the coordinates. It is complex conjugation on $\C$, with fixed field $\R$; conjugation $q\mapsto iqi^{-1}$ on
+$\HH$, with fixed field $\C$; and the involution of $\OO$ with fixed subalgebra $\HH$.
+
+Three properties of this ladder matter here:
+\begin{itemize}[leftmargin=*]
+\item Every step is totally geodesic, because the smaller space is a component of the fixed locus of an
+isometric involution. The first step is totally real. The curvature normalization changes along the way:
+$\Hyp^n_{\R}$ sits in $\Hyp^n_{\C}$ with constant curvature $-1$ when the holomorphic sectional curvature is
+$-4$.
+\item The boundary gets more structure. $\partial\Hyp^n_{\R}=S^{n-1}$ becomes $\partial\Hyp^n_{\C}=S^{2n-1}$
+with a CR/Heisenberg structure: the tangent space at each point contains a complex subspace of real
+codimension $1$, and the sphere without one point is a Heisenberg group. The Hopf fibration $S^{2n-1}\to \C
+P^{n-1}$ has as its base the set of complex geodesics through a chosen point of $\Hyp^n_{\C}$.
+\item Use this ladder when a Heisenberg group is needed. The real space $\Hyp^4_{\R}$ and the \emph{complex} space $\Hyp^2_{\C}$ both have the boundary $S^3$. Only the second has an intrinsic Heisenberg structure on it.
+\end{itemize}
+
+\subsection{M3. Cartan dual: the curvature-sign flip}\label{sec:M3}
+
+Hyperbolic space is given by $x_0^2-x_1^2-\dots-x_n^2=1$ and $x_0>0$. Replace $x_1,\dots,x_n$ by
+$ix_1,\dots,ix_n$, and the equation becomes $x_0^2+x_1^2+\dots+x_n^2=1$, that of the sphere. The Cartan dual
+does the same for each Riemannian symmetric space $G/K$ of noncompact type, in the Lie algebra. The Cartan
+decomposition is $\mathfrak{g}=\mathfrak{k}\oplus\mathfrak{p}$, where $\mathfrak{k}$ is the Lie algebra of $K$
+and $\mathfrak{p}$ is the tangent space at the base point. The \emph{compact dual} is
+\[
+\boxed{\quad X^c = G^c/K, \qquad \mathfrak{g}^c=\mathfrak{k}\oplus i\mathfrak{p} \quad}
+\]
+This is the \textbf{first sense of ``negative''}: the sectional curvature changes sign, from $-1$ to $+1$ in
+the real case and from $[-4,-1]$ to $[1,4]$ in the other three. The pairs $X\dashv X^c$ are:
+\begin{align*}
+\Hyp^n_{\R} \ &\dashv\ S^n=\SO(n+1)/\SO(n)\\
+\Hyp^n_{\C} \ &\dashv\ \C P^n=\SU(n+1)/\U(n)\\
+\Hyp^n_{\HH} \ &\dashv\ \HH P^n=\Sp(n+1)/(\Sp(n)\Sp(1))\\
+\Hyp^2_{\OO} \ &\dashv\ \OO P^2=F_{4(-52)}/\Spin(9).
+\end{align*}
+The two members of a pair have the same complexification $\mathfrak{g}_{\C}$, the same Weyl group $W$, the
+same $K$, and the same restricted-root multiplicities. They differ only in the sign of the metric on
+$\mathfrak{p}$.
+
+\textbf{Effect on $\rho$:} the multiplicities agree, so the half-sum of restricted roots is the same. What
+changes is the radial coordinate, $r\mapsto ir$, and the range of the spectral parameter $s$ (\S\ref{sec:M4}).
+The spherical functions of $X^c$ are those of $X$ at $s=-\ell$ with $\ell$ a nonnegative integer (even, for
+the projective spaces in this normalization). The eigenvalue $s(2\rho-s)=-\ell(\ell+2\rho)$ becomes
+$\ell(\ell+2\rho)$ after the curvature sign. For the sphere $S^2$, where $2\rho=1$, this is the familiar
+$\ell(\ell+1)$. The entry $-\tfrac{n-1}{2}$ for $S^n$ in Table~\ref{tab:objects} is a formal label for this
+sign change, not a different root sum.
+
+\subsection{M4. Functional equation: the Weyl-reflection shadow}\label{sec:M4}
+
+Use upper half-space coordinates on $\Hyp^n_{\R}$, with height $y$. The function $y^s$ is an eigenfunction of
+the Laplacian, and its eigenvalue is $s(2\rho-s)$. On the plane this is $s(1-s)$. If we replace $s$ by $1-s$,
+the two factors change places and the eigenvalue stays the same. This exchange is M4. For each rank-one
+Riemannian symmetric space of noncompact type, the Knapp-Stein intertwiner $A(w_0,s)$ \cite{KnappStein} implements
+\[
+\boxed{\quad s\ \longleftrightarrow\ 2\rho-s \quad}
+\]
+on the principal series. These are the representations of $G$ on functions on the boundary, one for each $s$,
+and $A(w_0,s)$ maps the one for $s$ to the one for $2\rho-s$. In the unitary parameterization
+$s=\rho+i\lambda$ the involution is $\lambda\mapsto -\lambda$. The Plancherel eigenvalue
+\[
+\Delta P_s = s(2\rho-s)P_s
+\]
+of the Poisson kernel $P_s$ is invariant under this reflection, and the fixed point is exactly $s=\rho$. This
+is the \textbf{second sense of ``negative''}: the spectral parameter $s$ has a canonical involutive partner
+$2\rho-s$, and the difference $s-\rho$ changes sign.
+
+\paragraph{The Shadow Series anchor.} For $\Hyp^4_{\R}$, $\rho_4=\tfrac32$, and the functional-equation
+involution is
+\[
+s\ \longleftrightarrow\ 3-s,\qquad \text{fixed point } s=\tfrac32.
+\]
+The Shadow Series weight $k_P=\tfrac32$ is a choice of that series, and it equals this fixed point. The weight involution $k\mapsto 2-k$ of
+the shadow operator is a different reflection: it fixes $k=1$ and sends $\tfrac32$ to $\tfrac12$. It has the
+form of the reflection of $\Hyp^3_{\R}$, where $2\rho=2$, and \S\ref{sec:infinity} relates the two.
+
+The framework also calls $\tfrac32$ the \emph{first odd metaplectic oscillator sector}. The oscillator
+representation of $\Mp_2$ (\S\ref{sec:M7}) has the weights $\tfrac12,\tfrac32,\tfrac52,\dots$, and $\tfrac32$
+is the first weight of its odd part. In our language this claim matches the fact that
+$\Hyp^4_{\R}$ is the real hyperbolic space with $\rho=\tfrac32$. The values of $\rho$ in $\tfrac12+\Z$ are
+$\tfrac12$ at $n=2$, $\tfrac32$ at $n=4$, and so on.
+
+\paragraph{Shadow across spaces.} The functional-equation reflection stays inside one space $X$. To get a
+shadow from one space to another, combine the reflections with M1. The shadow operator $\xi_{2-k}$ on
+$\Hyp^2_{\R}$ goes from weight $2-k$ to weight $k$. We apply it to the harmonic Maass forms of weight $2-k$
+whose image is a cusp form. We expect it to pair with the Knapp-Stein operator on $\Hyp^4_{\R}$ via theta
+correspondence, but we do not prove it. What holds for the
+parameters alone is in \S\ref{sec:infinity} and Example~4 of \S\ref{sec:worked}.
+
+\subsection{M5. Signature / Wick flip}
+
+In the form $-x_0^2+x_1^2+\dots+x_n^2$ the coordinate $x_0$ is timelike and the others are spacelike. Replace
+$x_n$ by $ix_n$. Its square changes sign, so it becomes timelike too, and the signature goes from $(n,1)$ to
+$(n-1,2)$. This substitution is a Wick rotation. It turns $\Hyp^n_{\R}$ into anti-de Sitter space $AdS_n$, and
+the sphere $S^n$ into de Sitter space $dS_n$.
+Each rank-one Riemannian symmetric space sits inside a $(p,q)$-signature family obtained by Wick-rotating
+spacelike directions:
+\[
+\Hyp^n_{\R}=\SO^+(n,1)/\SO(n)\ \xleftrightarrow{\text{make }q\text{ timelike}}\ \Hyp^{p,q}=\SO^+(p,q+1)/\SO^+(p,q),\qquad p+q=n.
+\]
+This is the \textbf{third sense of ``negative''}: a Wick-rotated spacelike direction is, in the bilinear form,
+a negative-norm coordinate. Signature flips and curvature flips relate four spaces. The brackets say whether
+the space is Riemannian or Lorentzian, and give its curvature:
+\[
+\begin{aligned}
+\Hyp^n_{\R}\ (\text{Riem,\ }-1)&,& AdS_n\ (\text{Lor,\ }-1)\\
+S^n\ (\text{Riem,\ }+1)&,& dS_n\ (\text{Lor,\ }+1).
+\end{aligned}
+\]
+They form the square in Figure~\ref{fig:square}. A horizontal edge changes only the signature (M5), a vertical
+edge only the curvature (M3), and a diagonal both.
+
+\begin{figure}[h]
+\centering
+\begin{tikzcd}[column sep=huge, row sep=large]
+\Hyp^n_{\R} \arrow[r,leftrightarrow,"\text{M5: Wick}"] \arrow[d,leftrightarrow,"\text{M3: Cartan}"'] \arrow[loop left,dashed,"\text{M4}"] & AdS_n \arrow[d,leftrightarrow,"\text{M3'}"] \\
+S^n \arrow[r,leftrightarrow,"\text{M5'}"'] & dS_n
+\end{tikzcd}
+\caption{The signature/curvature square. Horizontal arrows are Wick rotations: the signature of one coordinate
+changes. Vertical arrows are Cartan duals: the sign of the curvature changes. The dashed loop is the spectral
+involution M4, $s\leftrightarrow 2\rho-s$, which acts within a vertex. The Deligne extension (\S\ref{sec:M8})
+lies outside the square.}
+\label{fig:square}
+\end{figure}
+
+\subsection{M6. Hopf-fibration boundary maps}
+
+The complex lines through the origin of $\C^2$ cut the sphere $S^3$ into circles, and the set of these lines
+is $\C P^1=S^2$. This is the Hopf fibration $S^1\to S^3\to S^2$. Four such fibrations link the boundaries of
+the four $n=2$ entries:
+\[
+\boxed{\ S^0\to S^1\to S^1,\quad S^1\to S^3\to S^2,\quad S^3\to S^7\to S^4,\quad S^7\to S^{15}\to S^8.\ }
+\]
+The total spaces are exactly the boundaries
+\[
+\partial\Hyp^2_{\R}=S^1,\quad \partial\Hyp^2_{\C}=S^3,\quad \partial\Hyp^2_{\HH}=S^7,\quad \partial\Hyp^2_{\OO}=S^{15},
+\]
+and they fiber over the projective lines $\F P^1$. These are spheres of dimension $1,2,4,8$, the boundaries
+\[
+\partial\Hyp^2_{\R},\ \partial\Hyp^3_{\R}=S^2,\ \partial\Hyp^5_{\R}=S^4,\ \partial\Hyp^9_{\R}=S^8
+\]
+respectively. So the Hopf chain is at the same time the boundary tower of the field extensions \emph{and} a
+sequence of M6 morphisms. Unlike M2, the family M6 maps only boundaries: its morphisms go from
+$\partial\Hyp^2_{\F}$ to $\partial\Hyp^{m(\F)}_{\R}$, where $m(\R,\C,\HH,\OO)=2,3,5,9$.
+
+\subsection{M7. Howe-dual cross-links}\label{sec:M7}
+
+The group $\SL_2(\R)$ acts on $\R^2$ and $\Or(p,q)$ acts on $\R^{p+q}$. So both act on the tensor product, and
+there they commute and preserve a symplectic form. In the symplectic group of this form each is the
+centralizer of the other. Two such groups are a \emph{dual pair} \cite{Howe}. The metaplectic group $\Mp_{2(p+q)}(\R)$,
+the double cover of $\Sp_{2(p+q)}(\R)$, contains the image of the dual pair
+\[
+\boxed{\quad \Mp_2(\R)\times\Or(p,q)\ \longrightarrow\ \Mp_{2(p+q)}(\R) \quad}
+\]
+covering $\SL_2(\R)\times\Or(p,q)\subset\Sp_{2(p+q)}(\R)$. Restricted to the two factors, the Weil
+(oscillator) representation of $\Mp_{2(p+q)}(\R)$ gives a theta correspondence between their admissible
+representations: it pairs certain representations of one group with certain representations of the other.
+Concretely:
+\begin{itemize}[leftmargin=*]
+\item For $\Or(n,1)$, the dual pair is $(\Mp_2,\Or(n,1))$ in $\Mp_{2(n+1)}$. The Gaussian theta kernel of
+signature $(p,q)$ has $\Mp_2$-weight $\tfrac{p-q}{2}$: each positive square contributes $\tfrac12$ and each
+negative square $-\tfrac12$. For signature $(n,1)$ the weight is $\tfrac{n-1}{2}=\rho_n$.
+\item For $\SO^+(2,1)\simeq\PSL_2(\R)$, the dual pair recovers the classical Shimura correspondence \cite{Shimura}:
+half-integral-weight forms on $\Mp_2$ correspond to integral-weight forms on $\Or(2,1)$.
+\end{itemize}
+
+This is the cross-link the framework actually uses. The Shadow Series lives on $\Mp_2$ at $k_P=\tfrac32$. The
+Howe partner of $\Mp_2$ ranges over the orthogonal series $\{\Or(n,1)\}_n$. At $n=4$ the value $\rho=\tfrac32$
+on the orthogonal side matches the weight on the metaplectic side. So:
+\[
+\boxed{\ \text{Mp}_2\text{ at }k=\tfrac32\ \longleftrightarrow_\theta\ \Or(4,1)\text{ at }\rho=\tfrac32\ \longleftrightarrow\ \Hyp^4_{\R}.\ }
+\]
+This family of morphisms is the reason to treat $\Hyp^4_{\R}$ as a primary object of the framework.
+
+\subsection{M8. Deligne categorical extension}\label{sec:M8}
+
+How can a dimension be negative? Let $\Or(n)$ act on $V=\C^n$. The $\Or(n)$-equivariant maps between tensor
+powers of $V$ are built from permutations of the factors and the pairing on $V$. When we compose them, $n$
+enters only through the factor $\dim V=n$ that we get each time the pairing is contracted with itself. So we
+can put any $t\in\C$ in its place. This gives Deligne's tensor category $\Rep(\Or_t)$ \cite[\S9]{Deligne}, and
+$\Rep(\Sp_t)$ is similar. They interpolate $\Rep(\Or(n))$ and $\Rep(\Sp(2n))$ to non-integer (and negative)
+parameter, and they satisfy \cite[Th\'eor\`eme~9.6]{Deligne}:
+\[
+\boxed{\quad \Rep(\Or_{-2n})^{\mathrm{ss}}\ \simeq\ \Rep(\Sp_{2n},\varepsilon)\quad}
+\]
+Here ``ss'' is the quotient by the negligible morphisms: $f$ is negligible if $fg$ has trace $0$ for every $g$
+in the other direction. The quotient is needed because $\Rep(\Or_t)$ is not semisimple at integer $t$. The
+symbol $\varepsilon$ is the super sign: the generating object goes to the standard representation $\C^{2n}$
+placed in \emph{odd} degree, so its dimension is $-2n$, and symmetric and exterior powers are exchanged. For
+example, at $t=-2$ the exterior power $\Lambda^m V$ has dimension $\binom{-2}{m}=(-1)^m(m+1)$. Up to sign this
+is the dimension of $S^m\C^2$. Without the sign the two sides are equivalent as monoidal categories but not as
+symmetric ones.
+
+This is the \textbf{fourth sense of ``negative''}: an orthogonal group of negative dimension is, formally and
+at the level of invariants, a symplectic group of positive dimension. The orthosymplectic super-duality
+\[
+\mathfrak{o}(p|q)\ \longleftrightarrow\ \mathfrak{sp}(q|p)
+\]
+upgrades this to a statement about Lie superalgebras.
+
+\paragraph{Why this matters for the Shadow Series.} $\Mp_2$ is the metaplectic cover of $\Sp_2=\SL_2(\R)$. The
+formal real hyperbolic space of negative dimension, $\Hyp^{-2k}_{\R}$, is defined via analytic continuation in
+$\Rep(\Or_t)$ at $t=-2k$ (so that the index follows the stabilizer $\Or_t$ of $\Hyp^t$). The Deligne picture
+says that it has the same tensor-invariant content as $\Sp_{2k}$ with odd standard representation. So the
+Sp-side dual of the formal object $\Hyp^{-2}_{\R}$ is $\Sp_2=\SL_2$, whose double cover $\Mp_2$ is the
+group of the framework.
+
+The category contains only the algebraic representations of $\SL_2$. The genuine representations of $\Mp_2$,
+those that do not come from $\SL_2$, are not among them, and reaching them takes the Weil representation of
+M7.
+
+This is the meaning of ``hyperbolic spaces in the negatives'' that is compatible with the framework. When the
+framework needs an object on the Sp side, the corresponding O-side object lives at negative orthogonal
+dimension. It is well-defined in the Deligne category and on characters, and it is not present as a manifold.
+
+\esrule
+
+\section{How the four negatives fit together}\label{sec:negatives}
+
+We collect:
+\begin{enumerate}[label=\textbf{N\arabic*.},leftmargin=*]
+\item \textbf{Cartan dual} (M3): $\Hyp^n_{\R}\dashv S^n$, and $\Hyp^n_{\F}\dashv \F P^n$ for the other fields. The
+curvature changes sign. This happens in the Lie algebra: $\mathfrak{p}\mapsto i\mathfrak{p}$.
+\item \textbf{Weyl reflection} (M4): $s\leftrightarrow 2\rho-s$. It stays inside one $\Hyp^n_{\F}$, and the
+Knapp-Stein intertwiner generates it. It maps the unitary axis $\Re(s)=\rho$ to itself and has the single
+fixed point $s=\rho$.
+\item \textbf{Wick / signature flip} (M5): $(p,q)\to (p-1,q+1)$. A spacelike direction becomes timelike. The
+result is again a manifold, $dS_n$ or $AdS_n$.
+\item \textbf{Deligne / OSp} (M8): $t\mapsto -t$ in $\Rep(\Or_t)$. The result is a category, not a manifold.
+Negative-orthogonal is identified with positive-symplectic, up to the super sign.
+\end{enumerate}
+
+These are four different operations, but they are related. N1 and N3 are the edges of a commutative square,
+and N2 is a loop at a vertex. N4 is an axis orthogonal to the square, and the diagram shows it as a dashed
+loop:
+
+\begin{center}
+\begin{tikzcd}[column sep=2.2cm,row sep=1.8cm]
+\boxed{\Hyp^n_{\R}}
+  \arrow[r,"\text{N3: Wick}",leftrightarrow,blue]
+  \arrow[d,"\text{N1: Cartan}"',leftrightarrow,blue]
+  \arrow[loop left,distance=1.2cm,"\text{N2: Weyl}",red]
+  \arrow[loop above,distance=1.2cm,"\text{N4: Deligne } t\mapsto -t",dashed,purple]
+  & \boxed{AdS_n}
+  \arrow[d,"\text{N1'}",leftrightarrow,blue]\\
+\boxed{S^n}
+  \arrow[r,"\text{N3'}"',leftrightarrow,blue]
+  & \boxed{dS_n}
+\end{tikzcd}
+\end{center}
+
+For the plane, $n=2$, N1 sends $(x_0,x_1,x_2)$ to $(x_0,ix_1,ix_2)$, and N3 sends it to $(x_0,x_1,ix_2)$. The
+order does not matter, so the square commutes. N1 taken twice gives $(x_0,-x_1,-x_2)$, the half turn about the
+base point. It reverses every geodesic through this point, and on the spectral side this is the reflection
+$\lambda\mapsto -\lambda$. The same holds for every $n$.
+
+\begin{proposition}{}{square}
+On $\C^{n+1}$ with $Q=-x_0^2+x_1^2+\dots+x_n^2$, realize N1 and N3 as the substitutions
+\[
+\mathrm{N1}=\operatorname{diag}(1,i,\dots,i,i),\qquad \mathrm{N3}=\operatorname{diag}(1,1,\dots,1,i).
+\]
+Then $\mathrm{N1}\circ\mathrm{N3}=\mathrm{N3}\circ\mathrm{N1}$. Applied to the quadric $\{Q=-1\}$, whose sheet $x_0>0$ is $\Hyp^n_{\R}$, N1 gives $S^n$, N3 gives $AdS_n$, and the composite, the \emph{double Wick} rotation, gives $dS_n$. The square $\mathrm{N1}\circ\mathrm{N1}$ leaves the number $\rho=(n-1)/2$ unchanged and acts as $\lambda\mapsto -\lambda$ on the imaginary spectral coordinate, so it reproduces N2 on the spectral side.
+\end{proposition}
+
+\begin{proof}
+Diagonal matrices commute. For real $x$, the equation $Q=-1$ becomes
+\begin{align*}
+\text{after N1:}&\quad x_0^2+x_1^2+\dots+x_n^2=1 && (S^n),\\
+\text{after N3:}&\quad -x_0^2+x_1^2+\dots+x_{n-1}^2-x_n^2=-1 && (AdS_n),\\
+\text{after both:}&\quad x_0^2+x_1^2+\dots+x_{n-1}^2-x_n^2=1 && (dS_n).
+\end{align*}
+Under N1 and under the composite, the metric induced by $Q$ is minus the usual one. This is the curvature sign
+change.
+
+Finally $\mathrm{N1}^2=\operatorname{diag}(1,-1,\dots,-1)$ is the geodesic symmetry at the base point.
+Conjugation by it is the Cartan involution, so it is $-1$ on $\mathfrak{p}$ and hence on $\mathfrak{a}$. There
+it acts like the nontrivial Weyl element, which is N2. The involution permutes the restricted root spaces, so
+the multiplicities and the number $\rho$ do not change.
+\end{proof}
+
+\begin{remark}
+N4 is orthogonal to the square: it changes the \emph{rank} of the orthogonal group, not its signature or
+curvature. It is the only one of the four that leaves the category of manifolds. The other three send
+manifolds to manifolds; N4 sends categories to categories.
+\end{remark}
+
+\esrule
+
+\section{The never-ending infinity}\label{sec:infinity}
+
+\subsection{Inductive structure}
+
+The vertical morphisms M1 organize the hyperbolic spaces over $\R$, $\C$ and $\HH$ into directed systems, one
+ladder for each field. This is the real one:
+\[
+\Hyp^2_{\R}\ \xrightarrow{\iota_2}\ \Hyp^3_{\R}\ \xrightarrow{\iota_3}\ \Hyp^4_{\R}\ \xrightarrow{\iota_4}\ \Hyp^5_{\R}\ \to\ \cdots
+\]
+Every real space $\Hyp^n_{\R}$ is a term of it. But the system is not cofinal in all of $\HypCat$: not every
+object maps to one of its terms. For $n\ge2$ and $\F\neq\R$ the curvature of $\Hyp^n_{\F}$ is not constant, so
+this space has no totally geodesic embedding in any $\Hyp^N_{\R}$. The complex and quaternionic spaces have
+their own ladders, and M2 maps the real ladder into them.
+
+\subsection{The colimit is not in $\HypCat$}
+
+The groups of $\Hyp^2_{\R},\Hyp^3_{\R},\Hyp^4_{\R},\dots$ have the dimensions $3,6,10,\dots$. The group of a
+single space $Y$ in $\HypCat$ has finite dimension, so $Y$ cannot contain all rungs of the ladder.
+
+\begin{proposition}{}{no-colim}
+The directed system $\{\Hyp^n_{\R}, \iota_n\}_{n\ge 2}$ has no colimit in $\HypCat$. Its colimit in the ind-completion $\Ind(\HypCat)$ is the ind-object
+\[
+\Hyp^\infty_{\R}\ :=\ \colim_n \Hyp^n_{\R}
+\]
+realized as the increasing union $\bigcup_n\Hyp^n_{\R}$, or equivalently as the homogeneous space $\Or(\infty,1)/(\Or(\infty)\Or(1))$ with $\Or(\infty)=\varinjlim_n \Or(n)$. Its metric completion is the unit ball of real $\ell^2$ with the Klein metric.
+\end{proposition}
+
+\begin{proof}
+A colimit $Y=G_Y/K_Y$ in $\HypCat$ would receive a totally geodesic embedding of every $\Hyp^n_{\R}$, hence a
+nontrivial homomorphism $\mathfrak{so}(n,1)\to\mathfrak{g}_Y$ for every $n\ge2$. These algebras are simple, so
+each homomorphism is injective and $\dim\mathfrak{g}_Y\ge \tfrac{n(n+1)}{2}$ for all $n$. No
+finite-dimensional $G_Y$ satisfies this. So the system has no cocone in $\HypCat$ at all, and in particular
+$\HypCat$ has no terminal object. In $\Ind(\HypCat)$ the system is itself an object, and that object is its
+colimit.
+\end{proof}
+
+In the Klein model $\Hyp^n_{\R}$ is the open unit ball of $\R^n$. So $\Hyp^\infty_{\R}$ consists of the points
+of the unit ball of $\ell^2$ with only finitely many nonzero coordinates, and the completion adds the others.
+
+So the ladder has no last space, and in $\HypCat$ it has no colimit. This is the infinity ``that never ends'' of
+the introduction. The next definition fits it to the framework's boundary problem. The
+\emph{modular base} in it is the plane $\Hyp^2_{\R}$, on which modular forms live.
+
+\begin{definition}[BVP fit]\label{thm:bvp}
+With the directed system $\{\Hyp^n_{\R}\}$ playing the role of \emph{interior}, we set:
+\begin{itemize}[leftmargin=*]
+\item \textbf{Inner boundary condition} $:=$ the value at the modular base $\Hyp^2_{\R}$ at the bottom of the ladder. Every cocone restricts to a morphism $\Hyp^2_{\R}\to Y$, and the condition prescribes it.
+\item \textbf{Outer boundary condition} $:=$ the non-existence of a terminal object in $\HypCat$. The ladder has no last rung, and its colimit lives only in $\Ind(\HypCat)$.
+\item \textbf{Interior solution} $:=$ a cocone from $\{\Hyp^n_{\R}\}$ to a target object $Y$ with the prescribed inner value, equivalently a morphism $\Hyp^\infty_{\R}\to Y$ that extends it. By Prop.~\ref{prop:no-colim}, $Y$ lies in $\Ind(\HypCat)$ and never in $\HypCat$.
+\item \textbf{Shadow completion} $:=$ the involution N2 on each rung, $R_n:s\mapsto 2\rho_n-s$, with the fixed point $\rho_n=(n-1)/2$. The Shadow Series weight $k_P=3/2$ is the fixed point at $n=4$.
+\end{itemize}
+\end{definition}
+
+\paragraph{The reflections along the ladder.} Each rung has its own reflection. The first three are
+$R_2:s\mapsto1-s$, $R_3:s\mapsto2-s$ and $R_4:s\mapsto3-s$. The $R_n$ are not compatible with the maps
+$\iota_n$, and we can say exactly how they fail. In upper half-space coordinates $y^s$ on $\Hyp^{n+1}_{\R}$
+restricts to $y^s$ on $\Hyp^n_{\R}$, so M1 keeps $s$. The eigenvalue of $y^s$ on $\Hyp^n_{\R}$ is
+$s(2\rho_n-s)$, and $2\rho_{n+1}-2\rho_n=1$. Hence
+\[
+R_{n+1}\circ R_n:\ s\longmapsto s+1 .
+\]
+For example, $R_2$ keeps $\tfrac12$ and $R_3$ sends it to $\tfrac32$. Two neighboring rungs already generate
+an infinite dihedral group, the group generated by the reflections of a line in two of its points. All the
+rungs together generate the same group.
+
+The weight involution $k\mapsto 2-k$ is $R_3$ in this notation. It exchanges $\rho_4=\tfrac32$ and
+$\rho_2=\tfrac12$: the shadow $\tfrac32\mapsto\tfrac12$ is one reflection about the middle rung, and it spans
+two M1 steps. This compares involutions of the parameter line. It is not a statement about intertwining
+operators between the groups.
+
+\subsection{A tower whose arrows run the other way}\label{sec:odometer}
+
+The framework's existing memory module is also a tower without a last stage. The stages are Heisenberg
+odometers $\Gamma_\ell=(A_\ell,m_\ell,i_\ell)$, with the stacking conditions $A_{\ell+1}\Z^2\subset
+A_\ell\Z^2$, $m_\ell\mid m_{\ell+1}$ and $i_{\ell+1}\equiv i_\ell\pmod{m_\ell}$. The numbers $i_\ell$ work
+like the odometer of a car. For $m_\ell=10,100,1000$ they could be $7,47,347$: each stage shows one more digit
+and agrees with the one before it. But the arrows of this tower run the other way: the lattices $A_\ell\Z^2$
+shrink, so it is an inverse system.
+
+\begin{remark}\label{rem:odometer}
+The Heisenberg odometer of the framework is an arithmetic counterpart of the ind-object $\Hyp^\infty_{\R}$.
+The conditions on $(A_\ell,m_\ell,i_\ell)$ and the cocone conditions on $\{\Hyp^n_{\R}\to Y\}$ have the same
+form: each asks for agreement between consecutive stages of a tower indexed by $\N$. This is an analogy. We do
+not construct a functor between the two towers.
+\end{remark}
+
+So two systems occur here, and their arrows run in opposite directions. The boundaries of the ladder are
+spheres, and each is the equator of the next:
+\[
+S^1\to S^2\to\cdots\to S^{n-1}\to S^n\to\cdots
+\]
+Their inductive limit is $S^\infty$, which is contractible. The odometer stages form an inverse system, and its
+projective limit is the lattice data that the framework carries from one session to the next. We know of no map
+between the two limits.
+
+\esrule
+
+\section{The transporter as a colimit}
+
+The transporter of Draft 2 sends one signal through several channels and adds up what they write back. If two
+channels share a part and write it back in the same way, one copy of this part is enough. The colimit of the
+channel spaces makes this precise.
+
+\subsection{The router of Draft 2}
+
+In a transformer each token carries a vector from layer to layer, the residual stream $h_t^\ell$ of token $t$
+at layer $\ell$. The transporter architecture of ChatGPT's Draft 2 routes this signal through several
+channels:
+\[
+h_t^\ell\ \longmapsto\ (s_N(t),s_A(t),s_K(t),s_H(t),s_\partial(t),s_{\mathrm{odo}}(t))
+\]
+Each channel $c$ lives in its own ``space''. It applies an operator $T_c$, and $\Pi_c$ projects the result to
+a low-rank invariant. A lift $U_c$ writes this invariant back into the residual space, and the outputs are
+added:
+\[
+z_t^\ell\ =\ \sum_c U_c\,\Pi_c\,T_c(s_c(t)).
+\]
+Draft 2 gives the rule ``use the lowest-rank sufficient representation'' as a heuristic.
+
+\subsection{The channel spaces and their colimit}
+
+The colimit is the direct sum of the channel spaces, in which vectors that stand for the same thing are
+identified. So a part that two channels share occurs in it only once.
+
+The colimit cannot be taken in $\HypCat$, where even the real ladder has none (Prop.~\ref{prop:no-colim}). It
+is taken among the vector spaces in which the channels write. The geometric model of a channel $c$, for
+example $\Hyp^4_{\R}$, enters through the space $W_c$ of invariants attached to it.
+
+\begin{theorem}{}{transporter-colim}
+Let $H$ be the residual space. For each channel $c$ let $P_c=\Pi_cT_c(s_c(\cdot))$ be the map from the signal to a finite-dimensional channel space $W_c$, and let $U_c:W_c\to H$ be the linear lift. Let the shared structure between channels be a finite diagram $D$ of linear maps $D(f):W_c\to W_{c'}$, empty if nothing is shared, with $U_{c'}D(f)=U_c$ for every $f$. A shared space may itself be one of the $W_c$, with $P_c=0$. Put
+\[
+\colim D=\Bigl(\bigoplus_c W_c\Bigr)\Big/\operatorname{span}\{\,w-D(f)w\,\}.
+\]
+\begin{itemize}[leftmargin=*]
+\item \emph{Fusion.} There is a unique linear map $U:\colim D\to H$ that restricts to $U_c$ on each $W_c$, and the fused output is $z=\sum_cU_cP_c=U\circ P$, where $P$ is the class of $(P_c)_c$ in $\colim D$.
+\item \emph{Range.} $\operatorname{im}U=\sum_c\operatorname{im}U_c$ is the smallest subspace of $H$ through which every lift $U_c$ factors.
+\item \emph{Lowest-rank sufficient representation.} If the $P_c$ are linear, the fused map $\Phi=\sum_cU_cP_c$ factors through a space $V$ only if $\dim V\ge\rk\Phi$, and through its image with equality. Moreover
+\[
+\rk\Phi\ \le\ \dim\operatorname{im}U\ \le\ \dim\colim D\ \le\ \sum_c\dim W_c .
+\]
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+A family of linear maps $U_c$ is the same as one linear map on $\bigoplus_cW_c$. The condition
+$U_{c'}D(f)=U_c$ says that this map vanishes on every $w-D(f)w$. So it factors uniquely through the quotient,
+and evaluation at $(P_c)_c$ gives $\sum_cU_cP_c$.
+
+The image of $U$ is spanned by the images of the $U_c$, and a subspace through which every $U_c$ factors
+contains all of them.
+
+A linear map that factors through $V$ has rank at most $\dim V$, and every linear map factors through its
+image. The three inequalities hold because $\Phi=UP$, because $U$ is defined on $\colim D$, and because
+$\colim D$ is a quotient of the sum.
+\end{proof}
+
+If a group acts on the $W_c$ and on $H$ and all maps are equivariant, then so is $U$, since the relations span
+an invariant subspace.
+
+\begin{remark}
+The theorem says what we gain from \emph{coherent} channel design. Suppose two channels share structure (e.g.\ both have $S^3$ as boundary, like
+$\Hyp^4_{\R}$ and $\Hyp^2_{\C}$), given by injective maps of a space $W_0$ into $W_1$ and $W_2$. If the lifts
+agree on $W_0$, the fusion factors through a space of dimension $\dim W_1+\dim W_2-\dim W_0$. With $\dim
+W_1=\dim W_2=4$ and $\dim W_0=1$ this is $7$ and not $8$. If the lifts do not agree, the fusion is still
+defined on $W_1\oplus W_2$, but the shared part is written twice, in two different ways, and nothing is saved.
+\end{remark}
+
+\esrule
+
+\section{Worked transport examples}\label{sec:worked}
+
+Here are six transports, computed by composing morphisms. Each ends with its use in the framework.
+
+\subsection{Example 1: $\Hyp^2_{\R}\to\Hyp^4_{\R}$ (modular base $\to$ Shadow row)}
+
+This is M1 twice:
+\[
+\Hyp^2_{\R}\ \xrightarrow{\iota_2}\ \Hyp^3_{\R}\ \xrightarrow{\iota_3}\ \Hyp^4_{\R}.
+\]
+Each step adds $\tfrac12$ to $\rho$:
+\[
+\rho:\ \tfrac12\ \to\ 1\ \to\ \tfrac32.
+\]
+Functions travel the other way, by restriction. On $\Hyp^4_{\R}$ take $y^s$ with $s=\tfrac32+i\lambda$. It
+restricts to $y^s$ on $\Hyp^2_{\R}$, with the same $s$. But there $\rho=\tfrac12$, and
+$s=\tfrac12+(1+i\lambda)$. So relative to $\rho$ the parameter shifts by $1$. In the other direction the
+embedding does not tell us how to carry a Maass form from $\Hyp^2_{\R}$ up to $\Hyp^4_{\R}$. The theta lift of
+M7 is the tool for that.
+
+\paragraph{Use:} this is the cleanest path from the modular base to the Shadow row, which is $\Hyp^4_{\R}$
+with $\rho=\tfrac32$, the framework's anchor. Each step is totally geodesic, and restriction keeps
+$s$.
+
+\subsection{Example 2: $\Hyp^2_{\R}\to \Hyp^2_{\C}$ (from the real to the complex plane)}
+
+This is one step of M2:
+\[
+\Hyp^2_{\R}\ \hookrightarrow\ \Hyp^2_{\C}
+\]
+as the fixed locus of complex conjugation. The real dimension goes from $2$ to $4$. The boundary goes from
+$S^1$ to $S^3$, and this $S^3$ carries the intrinsic CR/Heisenberg structure on $\partial\Hyp^2_{\C}$.
+
+\paragraph{Use:} take this step when a task needs the Heisenberg group, for example the lattices of
+\S\ref{sec:odometer}, and not only functions on the half-plane. The space $\Hyp^2_{\C}$ has \emph{the same boundary sphere $S^3$} as
+$\Hyp^4_{\R}$, but with a contact (CR) structure in place of a conformal one. The framework's two
+``four-dimensional rows'' are exactly this pair.
+
+\subsection{Example 3: $\Hyp^4_{\R}\to S^4$ (Cartan dual to the Shadow row)}
+
+This is one step of M3:
+\[
+\Hyp^4_{\R}\ \dashv\ S^4=\SO(5)/\SO(4).
+\]
+Both spaces have real dimension 4. The conformal boundary of $\Hyp^4_{\R}$ is $S^3$. The sphere $S^4$ is
+closed and has no boundary, but the same $S^3=\SO(4)/\SO(3)$ is the sphere of directions at a point of either
+space. The Cartan dual keeps the restricted root multiplicities, hence $\rho=\tfrac32$, and changes the sign
+of the curvature. The label $-\tfrac32$ is the formal one of \S\ref{sec:M3}.
+
+\paragraph{Use:} this is how the framework's $\rho=\tfrac32$ row analytically continues to the compact dual.
+It is useful for decompositions into spherical harmonics and for testing identities under Wick rotation. The
+Shadow Series should be checkable on $S^4$ as an analytically continued statement.
+
+\subsection{Example 4: $\Hyp^4_{\R}\to\Hyp^2_{\R}$ via shadow (one reflection, two M1 steps)}
+
+The Shadow Series weight $k_P=\tfrac32$ has the shadow weight $2-k_P=\tfrac12$. On $\Hyp^4_{\R}$ the value
+$\tfrac32$ is fixed by N2, so the shadow is not the reflection of that rung. Now go down the ladder, against
+the M1 arrows:
+\[
+\Hyp^4_{\R}\ \xleftarrow{\ \iota_3\ }\ \Hyp^3_{\R}\ \xleftarrow{\ \iota_2\ }\ \Hyp^2_{\R}.
+\]
+The value of $\rho$ goes back from $\tfrac32$ to $\tfrac12$, its value at the modular base. \emph{Each step
+down takes away one half}: $\rho=\tfrac32\to 1\to \tfrac12$. The reflection $R_3$ of the middle rung makes the
+same move in one step (\S\ref{sec:infinity}). The shadow operator $\xi_{2-k}$ on
+$\Hyp^2_{\R}$ joins the same two weights when $k=\tfrac32$.
+
+\paragraph{Use:} this is what ``the shadow of weight $\tfrac32$ sits at the modular base'' means:
+$\tfrac32=\rho_4$ and $\tfrac12=\rho_2$ are mirror images in the rung $\Hyp^3_{\R}$.
+
+\subsection{Example 5: $\Hyp^4_{\R}\to\Hyp^{-2}_{\R}$ formal (Deligne / OSp)}
+
+This example uses N4. The object $\Hyp^{-2}_{\R}$ does not exist as a manifold, but in $\Rep(\Or_t)$ at $t=-2$
+we have
+\[
+\Rep(\Or_{-2})^{\mathrm{ss}}\ \simeq\ \Rep(\Sp_2,\varepsilon),\qquad \Sp_2=\SL_2 .
+\]
+So we look for a way from $\Hyp^4_{\R}$ to the category at $t=-2$.
+
+At a point of $\Hyp^{n-1}_{\R}\subset\Hyp^n_{\R}$, the tangent space of $\Hyp^n_{\R}$ is that of
+$\Hyp^{n-1}_{\R}$ plus a line. So to go down one rung is to restrict representations from $\Or(n)$ to
+$\Or(n-1)$, and this sends the standard representation $V$ to $V\oplus\mathbf 1$, where $\mathbf 1$ is the
+trivial one. In Deligne's categories the same step exists for every $t\in\C$. Let $\mathcal T$ be a $\C$-linear
+symmetric tensor category that has direct sums and in which all idempotents split. Then a symmetric tensor
+functor $\Rep(\Or_t)\to\mathcal T$ is the same as an object of $\mathcal T$ of dimension $t$ with a nondegenerate
+symmetric pairing \cite[Proposition~9.4]{Deligne}. We take $\mathcal T=\Rep(\Or_{t-1})$. Its object
+$V\oplus\mathbf 1$ has dimension $(t-1)+1=t$, and it has such a pairing. So there is a functor
+$\Rep(\Or_t)\to\Rep(\Or_{t-1})$ with $V\mapsto V\oplus\mathbf 1$. Six of these functors, followed by the quotient of \S\ref{sec:M8}, give
+\[
+\Rep(\Or_4)\to\Rep(\Or_3)\to\cdots\to\Rep(\Or_{-2})\to\Rep(\Or_{-2})^{\mathrm{ss}}\simeq\Rep(\Sp_2,\varepsilon),
+\qquad V\mapsto V\oplus\mathbf 1^{6}.
+\]
+The dimensions agree: $-2+6=4$.
+
+The first category is Deligne's category at $t=4$. The category of representations of the group $\Or(4)$ is only
+its quotient by the negligible morphisms. For the group the fifth exterior power $\Lambda^5V$ is zero. In Deligne's category it is a
+nonzero object of dimension $\binom45=0$. It goes to
+$\Lambda^5(V\oplus\mathbf 1^6)=\bigoplus_i\Lambda^{5-i}V\otimes\Lambda^i\mathbf 1^6$ at $t=-2$. This is not zero,
+but its dimension is
+\[
+\sum_{i=0}^{5}\binom{-2}{5-i}\binom6i=-6+30-60+60-30+6=0 .
+\]
+So the route does not start from the representations of the group $\Or(4)$. Of $\Hyp^4_{\R}$ it uses only the
+dimension $4$. The end point is $\Sp_2$, not its cover: the genuine representations of $\Mp_2$ are not algebraic and do not appear in
+this category.
+
+\paragraph{Use:} this is how ``hyperbolic spaces in the negatives'' connect to the framework. In the
+orthosymplectic duality the Shadow Series is on the Sp side, and the geometric atlas, the real hyperbolic
+spaces, is on the O side. N4 links the two sides for algebraic representations only. The framework's automorphic
+forms have weight $\tfrac32$ and belong to genuine representations, so their link to $\Hyp^4_{\R}$ is the theta
+correspondence of M7.
+
+\subsection{Example 6: ascending to $\Hyp^\infty_{\R}$ (the whole ladder)}
+
+Apply M1 forever:
+\[
+\Hyp^2_{\R}\to\Hyp^3_{\R}\to\Hyp^4_{\R}\to\cdots\to\colim_n\Hyp^n_{\R}=\Hyp^\infty_{\R}\in\Ind(\HypCat).
+\]
+The spectral parameter $\rho_n=(n-1)/2$ grows without bound and visits every half-integer. The boundaries
+$S^{n-1}$ have the inductive limit $S^\infty$, which is contractible. So the never-ending boundary
+is trivial as a homotopy type, but as a stratified limit it still contains every $S^{n-1}$.
+
+\paragraph{Use:} Definition~\ref{thm:bvp} takes its outer boundary condition from this system, which has no
+\emph{terminal} rung. The Heisenberg odometer is its arithmetic counterpart (Remark~\ref{rem:odometer}).
+
+\esrule
+
+\section{Composition rules}
+
+The order of two morphisms can matter. Start on $\Hyp^3_{\R}$ with $s=\tfrac12$. If we reflect and then
+restrict to the plane, $s$ goes to $2-\tfrac12=\tfrac32$ and stays there. If we restrict first and then
+reflect, it goes to $1-\tfrac12=\tfrac12$. So M4 and M1 do not commute.
+
+The table says for each pair of families what happens when we apply them in the two orders. Y means that
+both orders give the same result. Y$_\sim$ means that they give the same result after a small change, which
+we name below. N means that the results differ, or that only one of the two orders exists. Every entry is
+proved, at the place that the table names or in the rest of this section, with three limits. The entry with a
+star is proved for $\R$, $\C$ and $\HH$, and for $\OO$ it is what we expect. The entry with a dagger is an
+equality of two numbers and nothing more. The entry of M4 with M5 is proved for the real spaces.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l|ccccccc}
+& M1 & M2 & M3 & M4 & M5 & M6 & M7\\
+\hline
+M1 (vertical) & --- & Y & Y & N (\S\ref{sec:infinity}) & Y$_\sim$ & N & N\\
+M2 (horiz)   & Y & --- & Y$_\sim$ & N & Y$_\sim$ & Y & N\\
+M3 (Cartan)  & Y & Y$_\sim$ & --- & Y (Prop.~\ref{prop:square}) & Y (Prop.~\ref{prop:square}) & N & N\\
+M4 (Weyl)    & N (\S\ref{sec:infinity}) & N & Y (Prop.~\ref{prop:square}) & --- & Y & Y$^{\ast}$ & Y\\
+M5 (Wick)    & Y$_\sim$ & Y$_\sim$ & Y (Prop.~\ref{prop:square}) & Y & --- & Y$_\sim$ & N\\
+M6 (Hopf)    & N & Y & N & Y$^{\ast}$ & Y$_\sim$ & --- & Y$^{\dagger}$\\
+M7 (Howe)    & N & N & N & Y & N & Y$^{\dagger}$ & ---\\
+\end{tabular}
+\end{center}
+
+\paragraph{What is compared.} The seven families act on different things: on points, on the parameter $s$,
+on boundaries and on weights. So we say first what the two orders are.
+
+\emph{Points.} Let $\F$ be $\R$, $\C$ or $\HH$, and let $d=\dim_{\R}\F$. A point of $\Hyp^n_{\F}$ is a vector
+$x=(x_0,\dots,x_n)$ in $\F^{n+1}$ with
+\[
+-|x_0|^2+|x_1|^2+\dots+|x_n|^2=-1,
+\]
+and $x$ and $xu$ are the same point if $|u|=1$. Over $\R$ these are $x$ and $-x$, and we take the one with
+$x_0>0$. Counted in real coordinates, the form has $dn$ positive and $d$ negative squares. M1 is the map
+$\iota_n(x_0,\dots,x_n)=(x_0,\dots,x_n,0)$. M2 reads the same coordinates in the larger field. M3 and M5 are
+the substitutions N1 and N3 of Prop.~\ref{prop:square}. Over $\C$ and $\HH$ they multiply by $i$ every real
+coordinate of $x_1,\dots,x_n$ (N1) or of $x_n$ (N3). This $i$ is not the $i$ of $\F$: it commutes with $\F$,
+and the conjugation of $\F$ does not change it. So N1 changes the sign of $|x_1|^2,\dots,|x_n|^2$ in the
+form, and N3 that of $|x_n|^2$. For two of these four families the table compares maps of coordinates. The
+points of $\Hyp^2_{\OO}$ are not lines in $\OO^3$, so an entry that uses these coordinates does not cover
+$\Hyp^2_{\OO}$. Where an entry covers it, we say so.
+
+\emph{The parameter.} M4 is the reflection $s\mapsto2\rho-s$ of the space to which we apply it. A function goes
+from a space to a totally geodesic subspace by restriction, and restriction keeps $s$. To see this, let $\xi$
+be a boundary point of the subspace and $\gamma$ a geodesic that runs to $\xi$. The Busemann function of $\xi$
+is $\beta(x)=\lim_{t\to\infty}\bigl(d(x,\gamma(t))-t\bigr)$. In upper half-space coordinates on $\Hyp^n_{\R}$,
+with $\xi$ the point at infinity, $e^{-\beta}$ is the height $y$. In every $\Hyp^n_{\F}$ the function
+$e^{-s\beta}$ is the Poisson kernel $P_s$ of \S\ref{sec:M4} for the point $\xi$, up to a constant factor, so
+its eigenvalue is $s(2\rho-s)$. Here the metrics are normalized as for the values of $\rho$ in
+Table~\ref{tab:objects}: the curvature is $-1$ on the real spaces and lies between $-4$ and $-1$ on the others.
+The distances of a totally geodesic subspace are those of the large space. So $\beta$ restricts to the
+Busemann function of the subspace, and $e^{-s\beta}$ restricts to $e^{-s\beta}$ with the same $s$.
+
+\emph{Boundaries.} M6 exists for $n=2$. The boundary of $\Hyp^2_{\F}$ is given by $|x_0|^2=|x_1|^2+|x_2|^2$.
+With $x_0=1$ and $(a,b)=(x_1,x_2)$ it is the sphere $|a|^2+|b|^2=1$ in $\F^2$. M6 is the Hopf map
+\[
+h(a,b)=\bigl(|a|^2-|b|^2,\ 2a\bar b\bigr)\ \in\ \R\oplus\F .
+\]
+Since $(|a|^2-|b|^2)^2+|2a\bar b|^2=(|a|^2+|b|^2)^2$, it maps this sphere to the unit sphere $S^d$ of
+$\R\oplus\F$, which is $\partial\Hyp^{d+1}_{\R}$. Two points of the sphere have the same image exactly if they
+are $(a,b)$ and $(au,bu)$ with $|u|=1$. Indeed $h(au,bu)=h(a,b)$ because $u\bar u=1$. In the other direction,
+if $h(a',b')=h(a,b)$ then $|a'|=|a|$, $|b'|=|b|$ and $a'\bar b'=a\bar b$. If $a\neq0$ we put $u=a^{-1}a'$.
+Then $|u|=1$ and $\bar b'=u^{-1}\bar b$, so $b'=bu$. If $a=0$ we put $u=b^{-1}b'$. So the fibres are the
+lines through the origin of $\F^2$, and the base is $\F P^1$. For $\OO$ the formula for $h$ and the identity
+are the same, but the fibres are not of the form $(au,bu)$.
+
+\emph{Weights.} M7 attaches to a form with $p$ positive and $q$ negative squares the pair
+$(\Mp_2,\Or(p,q))$ and the weight $\kappa=\tfrac{p-q}{2}$ of its Gaussian theta kernel (\S\ref{sec:M7}). The
+partner $\Mp_2$ is the same group for every space. So for M7 we compare weights: a family commutes with M7 if
+the weight is the same before and after it. For $\Hyp^n_{\F}$ the signature is $(dn,d)$, the group of
+$\Hyp^n_{\F}$ lies in $\Or(dn,d)$, and $\kappa=\tfrac{d(n-1)}{2}$. We do not define M7 for $\Hyp^2_{\OO}$.
+
+\paragraph{A lemma on plane waves.} On the plane take $\xi=(1,0,1)$. Then
+$-x_0\xi_0+x_1\xi_1+x_2\xi_2=-(x_0-x_2)$, and $x_0-x_2$ is $1/y$ in upper half-space coordinates. So $(x_0-x_2)^{-s}$ is the function $y^s$ of
+\S\ref{sec:M4}, with the eigenvalue $s(1-s)$. The lemma says that this works for every form, also for one
+that is not of hyperbolic signature.
+
+\begin{lemma}[Plane waves]\label{lem:plane-waves}
+Let $b$ be a nondegenerate symmetric bilinear form on $\R^{n+1}$, and let $M$ be the quadric $b(x,x)=-1$
+with the metric that $b$ induces on it. Let $\Delta=-\operatorname{div}\operatorname{grad}$ be the Laplacian
+of this metric. Let $\xi\in\C^{n+1}$ with $b(\xi,\xi)=0$, and let $s\in\C$. Then, on the part of $M$ where
+$b(x,\xi)\neq0$ and for each local branch of the power,
+\[
+\Delta\, b(x,\xi)^{-s}=s(n-1-s)\,b(x,\xi)^{-s}.
+\]
+\end{lemma}
+
+\begin{proof}
+The tangent space of $M$ at $x$ consists of the $v$ with $b(x,v)=0$. Since $b(x,x)=-1$, the form $b$ is
+nondegenerate on it, so the metric is nondegenerate and has a Laplacian. It need not be positive.
+
+Put $f(x)=b(x,\xi)^{-s}$ on the open set of $\R^{n+1}$ where $b(x,x)<0$ and $b(x,\xi)\neq0$. Let
+$\Box=\sum_{j,k}b^{jk}\partial_j\partial_k$, with $(b^{jk})$ the inverse of the matrix of $b$. This is
+$\operatorname{div}\operatorname{grad}$ for the flat metric $b$. The derivative of $b(x,\xi)$ in the direction
+$e_j$ is $b(e_j,\xi)$, and $\sum_{j,k}b^{jk}\,b(e_j,\xi)\,b(e_k,\xi)=b(\xi,\xi)$. So
+\[
+\Box f=s(s+1)\,b(\xi,\xi)\,b(x,\xi)^{-s-2}=0 .
+\]
+Every $x$ with $b(x,x)<0$ is $ry$ with $r=\sqrt{-b(x,x)}>0$ and $y\in M$. From $\d x=y\,\d r+r\,\d y$ and
+$b(y,\d y)=0$ we get $b(\d x,\d x)=-\d r^2+r^2g$, where $g$ is the metric of $M$. The volume element of this
+metric is $r^n\,\d r$ times that of $g$. So
+\[
+\Box F=-\partial_r^2F-\frac nr\,\partial_rF-\frac1{r^2}\,\Delta F
+\]
+for every function $F$, where $\Delta$ acts in the variable $y$. Now $f(ry)=r^{-s}f(y)$, so
+$\partial_rf=-s\,r^{-1}f$ and $\partial_r^2f=s(s+1)\,r^{-2}f$. With $\Box f=0$ this gives, at $r=1$,
+\[
+\Delta f=\bigl(ns-s(s+1)\bigr)f=s(n-1-s)\,f .
+\]
+\end{proof}
+
+We use the lemma on the square of Figure~\ref{fig:square}. Let $Q(x,\xi)=-x_0\xi_0+x_1\xi_1+\dots+x_n\xi_n$ on
+$\C^{n+1}$, and let $Q(\xi,\xi)=0$. On $\Hyp^n_{\R}$ with $\xi=(1,0,\dots,0,1)$ the function
+$(-Q(x,\xi))^{-s}$ is $y^s$, as on the plane, and the lemma gives its eigenvalue $s(n-1-s)=s(2\rho-s)$. Now
+let $N$ be N1, N3 or their product, and put $x=Nx'$ and $\xi=N\xi'$ with $x'$ real. Then
+$Q(x,\xi)=b'(x',\xi')$, where $b'(x',x')=Q(Nx',Nx')$ is the real form whose quadric $b'=-1$ is $S^n$, $AdS_n$
+or $dS_n$ (Prop.~\ref{prop:square}), and $b'(\xi',\xi')=0$. So the one function $Q(x,\xi)^{-s}$ on the complex
+quadric $Q=-1$ is a plane wave on each of the four real spaces, with the same $s$ and the same eigenvalue
+$s(n-1-s)$. The metric is the one that $Q$ induces. On $S^n$ and $dS_n$ it is minus the usual one, so for the
+usual metric the eigenvalue is $-s(n-1-s)$. At $s=-\ell$ this is $\ell(\ell+n-1)$, the value of
+\S\ref{sec:M3}. At the vertices $S^n$, $AdS_n$ and $dS_n$ we mean by M4 the substitution $s\mapsto n-1-s$,
+which keeps this eigenvalue.
+
+\paragraph{M1 with the others.}
+\emph{M2: Y.} Both orders send $(x_0,\dots,x_n)$ to $(x_0,\dots,x_n,0)$, read in the larger field.
+
+\emph{M3: Y.} N1 multiplies the new coordinate by $i$, and this coordinate is $0$. On the old coordinates it
+acts as before. So $\mathrm{N1}\circ\iota_n=\iota_n\circ\mathrm{N1}$. On the spaces this is the great sphere
+$S^n\subset S^{n+1}$, and $\F P^n\subset\F P^{n+1}$ for the other fields.
+
+\emph{M4: N.} This is the example at the start of this section and \S\ref{sec:infinity}. Over $\F$
+restriction keeps $s$, and $2\rho$ grows by $d$ with each step of the ladder. So $R_{n+1}\circ R_n$ is
+$s\mapsto s+d$.
+
+\emph{M5: Y$_\sim$.} N3 multiplies the last coordinate by $i$. After $\iota_n$ the last coordinate is the new
+one, which is $0$, so $\mathrm{N3}\circ\iota_n=\iota_n$. In the other order we get
+$(x_0,\dots,x_{n-1},ix_n,0)$. For the plane the two results are $(x_0,x_1,x_2,0)$ and $(x_0,x_1,ix_2,0)$. The
+first order puts the plane, as it is, into $AdS_3$. The second order turns the plane into $AdS_2$ before it
+adds the coordinate. The small change is to add the new coordinate before the last one:
+$\iota_n'(x_0,\dots,x_n)=(x_0,\dots,x_{n-1},0,x_n)$. This is $\iota_n$ followed by the exchange of the last
+two coordinates, which is an isometry of $\Hyp^{n+1}_{\F}$ that fixes the base point. Then
+$\mathrm{N3}\circ\iota_n'=\iota_n'\circ\mathrm{N3}$, and on the spaces this is $AdS_n\subset AdS_{n+1}$.
+
+\emph{M6: N.} M6 exists only for $n=2$. After $\iota_2$ we are on $\partial\Hyp^3_{\F}$, a sphere of
+dimension $3d-1$, which is $2$, $5$ or $11$. The lines through the origin of $\F^3$ fibre it over $\F P^2$.
+This base is not a sphere, so it is not the boundary of a hyperbolic space. No other fibration helps: it
+follows from a theorem of Adams \cite{Adams} that a sphere is the total space of a fibre bundle with fibre
+and base both spheres only if its dimension is $1$, $3$, $7$ or $15$. So there is no M6 after M1. In the
+other order both maps exist: M6, and then $S^d\subset S^{d+1}$.
+
+\emph{M7: N.} The form of $\Hyp^{n+1}_{\F}$ has $d$ more positive squares than that of $\Hyp^n_{\F}$, so M1
+raises the weight by $\tfrac d2$. The plane has the weight $\tfrac12$ and $\Hyp^3_{\R}$ has the weight $1$.
+On the real ladder $\kappa=\tfrac{n-1}{2}=\rho_n$ on every rung. So M1 fails to commute with M7 by the same
+step by which it fails to commute with M4.
+
+\paragraph{M2 with the others.}
+\emph{M3 and M5: Y$_\sim$.} N1 and N3 act on each coordinate by itself, so they commute with the inclusion of
+$\F^{n+1}$ in $(\F')^{n+1}$. Both orders give the same map of coordinates. The small change concerns the
+points, in the step from $\R$ to $\C$. A real vector $x$ goes to the complex line through it, and $x$ and
+$-x$ go to the same line. On $\Hyp^n_{\R}$ we have $x_0^2\ge1$ and use only the vectors with $x_0>0$, so the
+map is injective. After N1 the real quadric is the sphere $S^n$, which contains $-x$ with $x$ and is
+connected. So in the order M3, M2 the real space ends as $S^n$, and the map $S^n\to\C P^n$ is two-to-one. In
+the order M2, M3 it ends as the image of this map, which is $\R P^n$. The two agree when $x$ and $-x$ are
+identified. After N3 the same holds for $AdS_n$. In the step from $\C$ to $\HH$ nothing is identified: if $x$
+and $xq$ both have complex coordinates and $x\neq0$, then $q$ is complex.
+
+For M3 and the step from $\HH$ to $\OO$ we use the Lie algebra, as in \S\ref{sec:M3}. Let
+$\mathfrak{p}'\subset\mathfrak{p}$ be the tangent space of a totally geodesic subspace through the base
+point. Then $[[\mathfrak{p}',\mathfrak{p}'],\mathfrak{p}']\subset\mathfrak{p}'$, and $i\mathfrak{p}'$ has the
+same property in $\mathfrak{g}^c$. So the dual of $\Hyp^2_{\HH}\subset\Hyp^2_{\OO}$ is a totally geodesic
+subspace of $\OO P^2$, and it is locally isometric to $\HH P^2$.
+
+\emph{M4: N.} Restriction keeps $s$, and $2\rho$ is $n-1$, $2n$ and $4n+2$ for $\R$, $\C$ and $\HH$, and $22$
+for $\Hyp^2_{\OO}$. So the reflections of the two spaces differ by a translation: $R_{\C}\circ R_{\R}$ is
+$s\mapsto s+n+1$, $R_{\HH}\circ R_{\C}$ is $s\mapsto s+2n+2$, and for $\Hyp^2_{\HH}\subset\Hyp^2_{\OO}$ the
+composite is $s\mapsto s+12$. On the plane, the reflection $s\mapsto1-s$ of $\Hyp^2_{\R}$ keeps $\tfrac12$,
+and the reflection $s\mapsto4-s$ of $\Hyp^2_{\C}$ sends it to $\tfrac72$.
+
+\emph{M6: Y.} If $a$ and $b$ lie in $\F$, then $h(a,b)$ is the same whether we compute it in $\F$ or in
+$\F'$. So the Hopf map of $\F'$, restricted to $\F^2$, is the Hopf map of $\F$ followed by the inclusion of
+$\R\oplus\F$ in $\R\oplus\F'$. On the base this inclusion is $\F P^1\subset\F'P^1$. As a map of boundaries of
+real spaces it is $S^d\subset S^{d'}$, which is $d'-d$ steps of M1. This holds for all three steps, also for
+the one from $\HH$ to $\OO$.
+
+\emph{M7: N.} M2 doubles $d$, so the signature goes from $(dn,d)$ to $(2dn,2d)$ and the weight doubles. It
+is $\tfrac{n-1}{2}$, $n-1$ and $2(n-1)$ for $\R$, $\C$ and $\HH$, and it is not $0$ because $n\ge2$.
+
+\paragraph{M3 with the others.}
+\emph{M4 and M5: Y.} Prop.~\ref{prop:square} proves both. N1 and N3 are diagonal, so they commute. On the
+spectral side the reflection is N1 taken twice, and N1 commutes with its own square. The plane waves show the
+same in another way. N1 keeps $s$, and the eigenvalue is $s(n-1-s)$ on $\Hyp^n_{\R}$ and on $S^n$. So the
+substitution $s\mapsto n-1-s$ is the same before and after N1.
+
+\emph{M6: N.} After N1 the equation $|x_0|^2=|x_1|^2+|x_2|^2$ of the boundary becomes
+$|x_0|^2=-|x_1|^2-|x_2|^2$, and only $x=0$ solves it. The dual $\F P^2$ is closed and has no boundary, and
+the same holds for $\OO P^2$. So M6 has nothing to act on. What the two spaces share is the sphere of
+directions at the base point, as in Example~3 of \S\ref{sec:worked}.
+
+\emph{M7: N.} N1 turns the signature $(dn,d)$ into $(0,dn+d)$. So the weight goes from $\tfrac{d(n-1)}{2}$ to
+$-\tfrac{d(n+1)}{2}$. For $\Hyp^4_{\R}$ it goes from $\tfrac32$ to $-\tfrac52$. With the usual positive form
+of the sphere the weight is $\tfrac{d(n+1)}{2}$, which differs from $\tfrac{d(n-1)}{2}$ as well.
+
+\paragraph{M4 with M5, M6 and M7.}
+\emph{M5: Y.} This entry is for the real spaces. N3 keeps $s$, and on $AdS_n$ the plane waves have the
+eigenvalue $s(n-1-s)$, as on $\Hyp^n_{\R}$ (Lemma~\ref{lem:plane-waves}). So the reflection $s\mapsto n-1-s$
+is the same before and after the Wick rotation. The same holds on the bottom edge of the square, from $S^n$
+to $dS_n$.
+
+\emph{M6: Y$^{\ast}$.} Here we compare two operators on the functions on $\partial\Hyp^2_{\F}$. The first is
+the Knapp-Stein operator $A(w_0,s)$. The second is the operator $E$ of M6, which replaces a function by its
+average over each Hopf fibre. The functions with $Ef=f$ are those that come from $\partial\Hyp^{d+1}_{\R}$ by
+the Hopf map. We show that $A(w_0,s)E=EA(w_0,s)$ for $\R$, $\C$ and $\HH$. So $A(w_0,s)$ maps functions that
+come from the base to functions that come from the base.
+
+The group $K$ fixes the base point $(1,0,0)$. It acts on the functions on the boundary by
+$f\mapsto f\circ k^{-1}$, in the same way for every $s$, and $A(w_0,s)$ commutes with this action because it
+is an intertwiner. For $|u|=1$ the matrix $\operatorname{diag}(u^{-1},1,1)$ keeps the form and fixes the base
+point. It sends the boundary point $(1,a,b)$ to $(u^{-1},a,b)$, which is the same point as $(1,au,bu)$. For
+$\R$ and $\C$ we multiply the matrix by a scalar $\lambda$ with $\lambda^3=u$. Then its determinant is $1$,
+and a scalar does not move the points. So the maps $(a,b)\mapsto(au,bu)$ belong to the action of $K$. Their
+orbits are the Hopf fibres, so $E$ is the average over these maps, and $A(w_0,s)$ commutes with it.
+
+This entry has two limits. It does not say that the operator on the base is the Knapp-Stein operator of
+$\Hyp^{d+1}_{\R}$. The two spaces have different reflections: $2\rho$ is $1$, $4$ and $10$ on $\Hyp^2_{\F}$,
+and it is $d=1$, $2$ and $4$ on $\Hyp^{d+1}_{\R}$. And for $\OO$ the fibres are not orbits of unit scalars,
+because $\OO$ is not associative, so this proof does not apply. For $\Hyp^2_{\OO}$ the entry is what we
+expect.
+
+\emph{M7: Y.} M4 does not change the space, so the weight stays the same. More is true. For generic $s$ the
+operator $A(w_0,s)$ is an isomorphism of the principal series for $s$ with the one for $2\rho-s$
+\cite{KnappStein}, and the theta correspondence pairs classes of isomorphic representations \cite{Howe}. So
+the two have the same partner on $\Mp_2$.
+
+\paragraph{M5, M6 and M7 with each other.}
+\emph{M5 and M6: Y$_\sim$.} N3 on $\Hyp^2_{\F}$ multiplies the real coordinates of $b=x_2$ by $i$, and this
+$i$ is not conjugated. So in the Hopf map $|b|^2$ becomes $-|b|^2$ and $\bar b$ becomes $i\bar b$:
+\[
+h(a,ib)=(t,\,iw),\qquad t=|a|^2+|b|^2,\quad w=2a\bar b .
+\]
+On the base every real coordinate of $w$ gets the factor $i$. For $\R$ there is one such coordinate, and this
+is N3 on the base, so the two orders agree. For the other fields the small change is to apply N3 to each of
+the $d$ coordinates of $w$. The rotated spaces are $|a|^2-|b|^2=1$ and $t^2-|w|^2=1$, and
+$(a,b)\mapsto(t,w)$ maps the first to the second, because $t^2-|w|^2=(|a|^2-|b|^2)^2$. For $\C$ the first
+is $AdS_3$ and the second, with $t>0$, is the hyperbolic plane, and the fibres are circles. These formulas
+hold for all four fields.
+
+\emph{M5 and M7: N.} On $\Hyp^n_{\F}$ the substitution N3 changes the sign of $d$ squares. So M5 replaces $(dn,d)$
+by $(dn-d,2d)$ and lowers the weight by $d$, which is $1$ on the real spaces. For $\Hyp^4_{\R}$
+the signature is $(4,1)$ and the weight is $\tfrac32$. The Wick rotation leads to $AdS_4$, with signature
+$(3,2)$ and weight $\tfrac12$.
+
+\emph{M6 and M7: Y$^{\dagger}$.} The weights at the two ends of a Hopf map agree. The form of $\Hyp^2_{\F}$
+has the signature $(2d,d)$, and that of $\Hyp^{d+1}_{\R}$ has $(d+1,1)$. Both give $\kappa=\tfrac d2$, which
+is $\tfrac12$, $1$ and $2$ for $\R$, $\C$ and $\HH$. This is an equality of two numbers. We know of no map
+between the two theta correspondences that comes from the Hopf map. For $\OO$ there is no M7.
+
+The script \texttt{composition\_table\_checks.py}, in the folder \texttt{code} next to this paper, checks the
+identities and the numbers of this section with exact arithmetic. It checks the identities for N1, N3 and
+$\iota_n$ for $n$ from $2$ to $7$, the lemma on the four quadrics for $n=2,3,4$, the formulas for the Hopf
+map over all four fields, the translations and the weights. It also checks for $n=2,3$ that the function
+$e^{-s\beta}$ on $\Hyp^n_{\C}$ has the eigenvalue $s(2n-s)$ and on the real points the eigenvalue
+$s(n-1-s)$, with the same $s$.
+
+\esrule
+
+\section{Summary}
+
+We have given the category $\HypCat$ a usable structure:
+
+\begin{enumerate}[label=\textbf{(\Alph*)},leftmargin=*]
+\item \textbf{Objects} are the hyperbolic spaces over $\R$, $\C$, $\HH$ and $\OO$, their compact duals and
+their signature-flipped neighbors. The Heisenberg-group horospheres, the ind-object $\Hyp^\infty_{\R}$ and the
+Deligne categorical extensions are used beside them and are not objects of $\HypCat$.
+\item \textbf{Morphisms} come in seven families M1--M7 plus the categorical extension M8 (Deligne / OSp).
+Those of $\HypCat$ are the totally geodesic embeddings, to which M1 and M2 belong. The composition table
+records how the families interact.
+\item \textbf{Negatives} are of four kinds in this note: Cartan dual (N1), Weyl reflection (N2), Wick flip (N3) and
+Deligne categorical (N4). They fit a commutative square with a loop, plus an orthogonal axis
+(Fig.~\ref{fig:square} and the diagram of \S\ref{sec:negatives}).
+\item \textbf{Infinity is an ind-object}. The real tower has no terminal limit. In Definition~\ref{thm:bvp}
+this absence takes the place of the framework's outer boundary condition.
+\item \textbf{Transporter architectures are colimits of channel spaces}. The fused map is the unique map out
+of the colimit, and the ``lowest-rank sufficient representation'' is its image
+(Thm.~\ref{thm:transporter-colim}).
+\item \textbf{The Shadow Series anchor is the Weyl fixed point on the third rung}: $k_P=\tfrac32$ is the
+unique fixed point of the Knapp-Stein involution on $\Hyp^4_{\R}$. Its shadow value $\tfrac12$ is that of the
+modular base $\Hyp^2_{\R}$, two M1 steps down, or one reflection in the rung $\Hyp^3_{\R}$. Its Sp-side
+partner is $\Mp_2$, reached by theta correspondence (M7). Deligne N4 reaches only the algebraic
+representations of $\Sp_2$.
+\end{enumerate}
+
+The calculus also gives a chart in the style of astrology. The angular coordinate is the House (the data that Draft 1 lists for each object), the radial
+coordinate is the rung in the M1 tower, and the aspect lines are the seven morphism families. The outer ring
+of the chart is not closed. It points at the ind-object. The chart will be the subject of a follow-up note,
+once these morphisms are accepted as the right primitives.
+
+\section*{The use of AI}
+
+Large language models were used in the work on this paper. In December 2026 Anthropic's Claude,
+through Claude Code, reviewed this paper and corrected what the review showed to be wrong. It
+also proved in Lean the statements that the README file in \texttt{lean/AtlasMapping}, in the
+repository \href{https://github.com/johnzfitch/lean-proofs}{\texttt{lean-proofs}}, lists as proved. On 25~December 2026, at my request, it rewrote the
+text to make it simpler to read. Responsibility for the content, and for any error that remains,
+is mine.
+
+\begin{thebibliography}{99}\small
+\bibitem{Adams} J.~F. Adams, \emph{On the non-existence of elements of Hopf invariant one}, Ann. of Math.
+\textbf{72} (1960), 20--104.
+\bibitem{Cartan} \'E.~Cartan, \emph{Sur une classe remarquable d'espaces de Riemann}, Bull. Soc. Math. France
+\textbf{54} (1926), 214--264; \textbf{55} (1927), 114--134.
+\bibitem{Deligne} P.~Deligne, \emph{La cat\'egorie des repr\'esentations du groupe sym\'etrique $S_t$, lorsque
+$t$ n'est pas un entier naturel}, in: Algebraic Groups and Homogeneous Spaces, Tata Inst. Fund. Res., Mumbai,
+2007, pp.~209--273.
+\bibitem{Howe} R.~Howe, \emph{Transcending classical invariant theory}, J. Amer. Math. Soc. \textbf{2} (1989),
+535--552.
+\bibitem{JvNW} P.~Jordan, J.~von Neumann and E.~Wigner, \emph{On an algebraic generalization of the quantum
+mechanical formalism}, Ann. of Math. \textbf{35} (1934), 29--64.
+\bibitem{KnappStein} A.~W. Knapp and E.~M. Stein, \emph{Intertwining operators for semisimple groups}, Ann. of
+Math. \textbf{93} (1971), 489--578.
+\bibitem{Shimura} G.~Shimura, \emph{On modular forms of half integral weight}, Ann. of Math. \textbf{97} (1973),
+440--481.
+\end{thebibliography}
+
+\appendix
+
+\section{Quick reference: $\rho$ values and signatures}
+
+The values for ten spaces:
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l|c|c|c|c}
+Space & $G$ & $K$ & $\dim_{\R}$ & $\rho$\\
+\hline
+$\Hyp^2_{\R}$ & $\SO^+(2,1)\sim\PSL_2(\R)$ & $\SO(2)$ & 2 & $1/2$\\
+$\Hyp^3_{\R}$ & $\SO^+(3,1)\sim\PSL_2(\C)$ & $\SO(3)$ & 3 & $1$\\
+$\Hyp^4_{\R}$ & $\SO^+(4,1)$ ($\sim\Sp(1,1)$ in spin) & $\SO(4)$ & 4 & $3/2$\\
+$\Hyp^5_{\R}$ & $\SO^+(5,1)$ ($\sim\SL_2(\HH)$ in spin) & $\SO(5)$ & 5 & $2$\\
+$\Hyp^6_{\R}$ & $\SO^+(6,1)$ & $\SO(6)$ & 6 & $5/2$\\
+$\Hyp^7_{\R}$ & $\SO^+(7,1)$ & $\SO(7)$ & 7 & $3$\\
+$\Hyp^8_{\R}$ & $\SO^+(8,1)$ & $\SO(8)$ & 8 & $7/2$\\
+$\Hyp^2_{\C}$ & $\SU(2,1)$ & $\mathrm{S}(\U(2)\U(1))$ & 4 & $2$\\
+$\Hyp^2_{\HH}$ & $\Sp(2,1)$ & $\Sp(2)\Sp(1)$ & 8 & $5$\\
+$\Hyp^2_{\OO}$ & $F_{4(-20)}$ & $\Spin(9)$ & 16 & $11$\\
+\end{tabular}
+\end{center}
+
+\paragraph{Sanity check.} For $n\ge2$ the value of $\rho$ for real $\Hyp^n_{\R}$ runs through
+$\tfrac12,1,\tfrac32,2,\dots$. The odd metaplectic sector ($\tfrac32,\tfrac72,\tfrac{11}{2},\dots$)
+corresponds to $n\equiv 0\pmod 4$, giving $\Hyp^4,\Hyp^8,\Hyp^{12},\dots$.
+
+\section{Composition: a worked diagram chase}
+
+Go once round the square of Figure~\ref{fig:square}, starting at $\Hyp^4_{\R}$:
+\[
+\Hyp^4_{\R}\ \xrightarrow{\text{M3}}\ S^4\ \xrightarrow{\text{M5}'}\ dS_4\ \xrightarrow{\text{M3}'}\ AdS_4\ \xrightarrow{\text{M5}}\ \Hyp^4_{\R}.
+\]
+At each arrow apply the substitution of Prop.~\ref{prop:square}. The composite is
+\[
+(\mathrm{N1}\circ\mathrm{N3})^2=\mathrm{N1}^2\circ\mathrm{N3}^2=\operatorname{diag}(1,-1,-1,-1,1).
+\]
+This is an isometry of $\Hyp^4_{\R}$ that fixes the base point, but it is not the identity. It is $-1$ on the
+direction $\mathfrak{a}$ along $x_1$. So it leaves the number $\rho=\tfrac32$ unchanged and acts there as
+$\lambda\mapsto -\lambda$, the Weyl reflection N2. If the two return arrows use the inverse substitutions
+instead, the loop is the identity.
+
+\end{document}
